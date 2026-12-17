@@ -347,10 +347,12 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 36px;
-  padding: 0 14px;
+  min-height: 36px;
+  height: auto;
+  padding: 6px 14px;
   font-size: 13.5px;
   font-weight: 700;
+  line-height: 1.25;
   border-radius: var(--radius-sm);
   border: 2px solid #111111;
   background: var(--surface-paper);
@@ -381,9 +383,11 @@ textarea:focus-visible {
 }
 
 .btn-sm {
-  height: 30px;
-  padding: 0 10px;
+  min-height: 30px;
+  height: auto;
+  padding: 4px 10px;
   font-size: 12.5px;
+  line-height: 1.25;
 }
 
 .input-control {
@@ -469,7 +473,6 @@ textarea:focus-visible {
   color: #111111;
   font-size: 13px;
   font-weight: 700;
-  transition: background-color 100ms var(--ease-out);
 }
 
 .pill-btn:hover {
@@ -682,12 +685,16 @@ textarea:focus-visible {
     top: 0;
     width: 284px;
     transform: translateX(-100%);
-    transition: transform 180ms var(--ease-out);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 180ms var(--ease-out), visibility 180ms;
     box-shadow: 6px 0px 0px #111111;
   }
 
   .sidebar-rail.open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .drawer-backdrop.open {

@@ -378,11 +378,12 @@ function ContextAndReduxSandbox() {
               : undefined
           }
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <h3 style={{ fontSize: '15px' }}>Context API: useContext vs Context.Consumer</h3>
             <button
               type="button"
               className="btn btn-sm"
+              style={{ whiteSpace: 'nowrap' }}
               onClick={() => setCtxMode(m => (m === 'paper' ? 'blueprint' : 'paper'))}
             >
               Toggle Provider Value
