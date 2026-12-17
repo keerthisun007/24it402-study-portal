@@ -1,0 +1,58 @@
+:root {
+  /* Surface elevation world: crisp lab paper + recessed notebook ink wells */
+  --surface-canvas: #f6f8fa;
+  --surface-paper: #ffffff;
+  --surface-recessed: #edf2f6;
+  --surface-inset: #e7edf2;
+  --surface-code: #0f1b24;
+  --surface-code-bar: #162633;
+
+  /* Ink hierarchy (4 clear tiers) */
+  --ink-primary: #0d1b2a;
+  --ink-secondary: #334155;
+  --ink-tertiary: #526577;
+  --ink-muted: #768899;
+  --ink-on-dark: #e6eef5;
+
+  /* Structural hairlines */
+  --border-subtle: rgba(13, 27, 42, 0.08);
+  --border-standard: rgba(13, 27, 42, 0.13);
+  --border-emphasis: rgba(11, 92, 173, 0.35);
+
+  /* Scholarly Blueprint Accent */
+  --accent-cobalt: #0b5cad;
+  --accent-cobalt-hover: #08488a;
+  --accent-cobalt-soft: #eaf3fc;
+  --accent-cobalt-border: rgba(11, 92, 173, 0.22);
+
+  /* Functional semantic indicators */
+  --status-pine: #157347;
+  --status-pine-soft: #e8f5ee;
+  --status-pine-border: rgba(21, 115, 71, 0.25);
+
+  --status-ochre: #9a5b00;
+  --status-ochre-soft: #fef6e4;
+  --status-ochre-border: rgba(154, 91, 0, 0.25);
+
+  --status-crimson: #b42318;
+  --status-crimson-soft: #fdecec;
+  --status-crimson-border: rgba(180, 35, 24, 0.25);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Depth: crisp hairline + gentle lift for interactive cards */
+  --shadow-lift:
+    0 0 0 1px rgba(13, 27, 42, 0.07),
+    0 1px 2px -1px rgba(13, 27, 42, 0.06),
+    0 3px 6px rgba(13, 27, 42, 0.04);
+
+  /* Timing */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

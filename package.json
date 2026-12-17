@@ -1,0 +1,44 @@
+{
+  "name": "24it402-study-portal",
+  "version": "1.0.0",
+  "description": "End-to-end 24IT402 Web Development Frameworks interactive study portal and lab workbook",
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --serve-only",
+    "test": "jest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "24IT402",
+    "react",
+    "typescript",
+    "jest",
+    "study-portal"
+  ],
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.29.0",
+    "@babel/preset-typescript": "^7.29.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "babel-jest": "^30.0.0",
+    "esbuild-wasm": "^0.28.2",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.0.0",
+    "jest-environment-jsdom": "^30.0.0",
+    "typescript": "^5.9.3"
+  }
+}
