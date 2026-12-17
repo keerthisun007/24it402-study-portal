@@ -14,8 +14,8 @@ const WEEK_TITLES: Record<number, string> = {
 };
 
 export function StudyPlanPage() {
-  const [activeWeek, setActiveWeek] = useState<'all' | number>(1);
   const { state, toggleItem, stats } = useProgress();
+  const [activeWeek, setActiveWeek] = useState<'all' | number>(() => stats.nextPlanDay?.week ?? 1);
 
   const visibleWeeks = activeWeek === 'all' ? [1, 2, 3, 4, 5, 6] : [activeWeek];
 
@@ -25,11 +25,16 @@ export function StudyPlanPage() {
         <div>
           <h1 className="view-title">6-Week Study Plan (1.5–2 Hours / Day)</h1>
           <p className="view-lead">
-            Follow one week at a time. Each day has direct YouTube buttons to watch (45 min) + one coding step (45 min).
+            Follow one week at a time. Each day pairs direct YouTube watch links (45m) + hands-on lab coding (45m).
           </p>
         </div>
-        <div className="badge badge-tamil mono" style={{ padding: '6px 12px', fontSize: '13px' }}>
-          {stats.planCount}/{stats.totalPlan} days done
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className="badge badge-english mono" style={{ padding: '6px 10px', fontSize: '12.5px' }}>
+            {stats.currentStreak}d streak · Today {stats.todayMinutes}/{state.dailyGoalMinutes}m
+          </span>
+          <span className="badge badge-tamil mono" style={{ padding: '6px 12px', fontSize: '13px' }}>
+            {stats.planCount}/{stats.totalPlan} days done
+          </span>
         </div>
       </header>
 
@@ -63,9 +68,9 @@ export function StudyPlanPage() {
           const doneCount = days.filter(d => state.planDone.includes(d.id)).length;
           return (
             <section key={weekNum} className="panel stack-md">
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '10px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '2px solid #111111', paddingBottom: '10px' }}>
                 <h2 style={{ fontSize: '17px' }}>{WEEK_TITLES[weekNum]}</h2>
-                <span className="mono" style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)' }}>
+                <span className="mono" style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)', fontWeight: 700 }}>
                   {doneCount}/{days.length} complete
                 </span>
               </div>
@@ -73,6 +78,7 @@ export function StudyPlanPage() {
               <div className="stack-sm">
                 {days.map(day => {
                   const done = state.planDone.includes(day.id);
+                  const isUpNext = stats.nextPlanDay?.id === day.id;
                   return (
                     <div
                       key={day.id}
@@ -82,8 +88,13 @@ export function StudyPlanPage() {
                         gap: '12px',
                         padding: '14px',
                         borderRadius: 'var(--radius-md)',
-                        border: '1px solid var(--border-subtle)',
-                        background: done ? 'rgba(21, 115, 71, 0.04)' : 'var(--surface-canvas)'
+                        border: '2px solid #111111',
+                        boxShadow: isUpNext ? 'var(--shadow-sm)' : undefined,
+                        background: done
+                          ? 'rgba(158, 240, 200, 0.35)'
+                          : isUpNext
+                            ? '#fffbe6'
+                            : 'var(--surface-canvas)'
                       }}
                     >
                       <button
@@ -91,7 +102,7 @@ export function StudyPlanPage() {
                         className={`btn btn-sm ${done ? 'btn-primary' : ''}`}
                         style={{
                           width: 34,
-                          height: 34,
+                          minHeight: 34,
                           padding: 0,
                           marginTop: '2px',
                           ...(done ? { background: 'var(--nb-mint)', color: '#111111' } : {})
@@ -106,7 +117,8 @@ export function StudyPlanPage() {
                       <div className="stack-sm">
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
                           <span className="badge badge-english mono">{day.dayRange}</span>
-                          <span style={{ fontWeight: 600, fontSize: '15px' }}>{day.focus}</span>
+                          {isUpNext && <span className="badge badge-mixed">Up Next</span>}
+                          <span style={{ fontWeight: 700, fontSize: '15px' }}>{day.focus}</span>
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--ink-tertiary)', marginLeft: 'auto' }}>
                             <Clock size={12} /> 1.5–2h/day
                           </span>
@@ -114,7 +126,7 @@ export function StudyPlanPage() {
 
                         {/* Direct Clickable Watch Buttons */}
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-                          <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--ink-secondary)', marginRight: '4px' }}>
+                          <span style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--ink-secondary)', marginRight: '4px' }}>
                             1. Watch:
                           </span>
                           {day.watchLinks.map(wl => (
@@ -124,7 +136,7 @@ export function StudyPlanPage() {
                               target="_blank"
                               rel="noreferrer"
                               className="btn btn-sm btn-primary"
-                              style={{ height: 'auto', minHeight: 28, padding: '4px 9px' }}
+                              style={{ minHeight: 28, padding: '4px 9px' }}
                             >
                               <Play size={11} />
                               <span>{wl.label}</span>
@@ -153,8 +165,8 @@ export function StudyPlanPage() {
                             fontSize: '13px',
                             background: 'var(--surface-paper)',
                             padding: '8px 12px',
-                            borderRadius: '6px',
-                            border: '1px solid var(--border-subtle)'
+                            borderRadius: 'var(--radius-sm)',
+                            border: '2px solid #111111'
                           }}
                         >
                           <div>

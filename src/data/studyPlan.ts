@@ -12,9 +12,10 @@ export const STUDY_PLAN: StudyDayTask[] = [
       { label: 'Character Encoding', channel: 'SimpliCode', language: 'English', duration: '6:04', url: 'https://www.youtube.com/watch?v=Zj9iN2xmpOY' },
       { label: '&nbsp; & Line Breaks', channel: 'Collectiva', language: 'Tamil', duration: '6:20', url: 'https://www.youtube.com/watch?v=IEZGKm0RoRg' },
       { label: 'GET/POST & Forms', channel: 'CyberDude', language: 'Tamil', duration: '9:31', url: 'https://www.youtube.com/watch?v=l5_g2_D4N-g' },
-      { label: 'Checkboxes & Hidden', channel: 'IEEE', language: 'Tamil', duration: '15:54', url: 'https://www.youtube.com/watch?v=wSxEu4p7qSg' },
+      { label: 'Checkbox Input (DOM)', channel: 'CyberDude', language: 'Tamil', duration: '12:33', url: 'https://www.youtube.com/watch?v=JbaF1wJylbA' },
       { label: 'Password Input', channel: 'Tamil Dev', language: 'Tamil', duration: '1:48', url: 'https://www.youtube.com/watch?v=_lRbR1jegL8' },
-      { label: 'Textarea Field', channel: 'Tamil Dev', language: 'Tamil', duration: '3:26', url: 'https://www.youtube.com/watch?v=76Lsyy5XThc' }
+      { label: 'Textarea Field', channel: 'Tamil Dev', language: 'Tamil', duration: '3:26', url: 'https://www.youtube.com/watch?v=76Lsyy5XThc' },
+      { label: 'Hidden Input Field', channel: 'Prog4Beg', language: 'English', duration: '4:36', url: 'https://www.youtube.com/watch?v=SSUgEuSVRjo' }
     ],
     watchTasks: ['HTML structure, headings, tables, mark, encoding, &nbsp;, and form inputs'],
     practiceTask: 'Code Exercise 1 (Part A): Registration page with method="post", action, password, textarea, checkboxes & hidden input.',
@@ -74,7 +75,8 @@ export const STUDY_PLAN: StudyDayTask[] = [
       { label: 'createElement()', channel: 'CyberDude', language: 'Tamil', duration: '34:35', url: 'https://www.youtube.com/watch?v=lT1S6yUacgQ' },
       { label: 'innerHTML vs createElement', channel: 'CyberDude', language: 'Tamil', duration: '8:22', url: 'https://www.youtube.com/watch?v=bax6ny-NRA8' },
       { label: "JS 'this' keyword", channel: 'CyberDude', language: 'Tamil', duration: '13:15', url: 'https://www.youtube.com/watch?v=ZHNe8gqqCAg' },
-      { label: 'JS OOPs (All 4 Pillars)', channel: 'Info Techiezz', language: 'Tamil', duration: '36:02', url: 'https://www.youtube.com/watch?v=C9vUdIeqrbo' }
+      { label: 'OOP Classes & Inheritance', channel: 'Logic First', language: 'Tamil', duration: '41:46', url: 'https://www.youtube.com/watch?v=k-U1kvjCNIE' },
+      { label: 'OOP 4 Pillars Project', channel: 'CyberDude', language: 'Tamil', duration: '1:15:04', url: 'https://www.youtube.com/watch?v=dWO68DJdxj0' }
     ],
     watchTasks: ['DOM create/update/remove, this binding, classes, inheritance, # private fields & overriding'],
     practiceTask: 'Code Exercise 2: Lab Inventory app using OOP classes, #stock, extends/super & createElement().',
@@ -88,7 +90,7 @@ export const STUDY_PLAN: StudyDayTask[] = [
     focus: 'TypeScript Core, Functions, Enums & Interfaces',
     watchLinks: [
       { label: 'TypeScript 3h Crash Course', channel: 'JVL code', language: 'Tamil', duration: '3:17:08', url: 'https://www.youtube.com/watch?v=jrFZkfDmq2I' },
-      { label: 'TS Global/Function/Block Scope', channel: 'GnanJyo', language: 'English', duration: '30:12', url: 'https://www.youtube.com/watch?v=-fMLYvh_U0k' }
+      { label: 'Scope (var/let/const)', channel: 'Dave Gray', language: 'English', duration: '16:20', url: 'https://www.youtube.com/watch?v=_E96W6ivHng' }
     ],
     watchTasks: ['Compiler setup, static types, duck typing (compatibility), enums, interfaces & generics'],
     practiceTask: 'Compile strict .ts interfaces, enums, and generic functions with `npx tsc --strict`.',
@@ -101,11 +103,12 @@ export const STUDY_PLAN: StudyDayTask[] = [
     focus: 'TS Narrowing, keyof/typeof, Async, Spread & Utility Types',
     watchLinks: [
       { label: '6 Type Narrowing Techniques', channel: 'tapaScript', language: 'English', duration: '38:27', url: 'https://www.youtube.com/watch?v=dHmM4hmbzzQ' },
-      { label: 'Utility Types, keyof & typeof', channel: 'PingToPrompt', language: 'English', duration: '14:21', url: 'https://www.youtube.com/watch?v=vGMUaJKRan8' },
+      { label: 'Index Signatures & keyof', channel: 'Dave Gray', language: 'English', duration: '20:33', url: 'https://www.youtube.com/watch?v=2eAqXLi8q70&t=820s' },
+      { label: 'Utility Types (Partial/Pick/Omit)', channel: 'Dave Gray', language: 'English', duration: '25:11', url: 'https://www.youtube.com/watch?v=YN4RoihmVKM' },
       { label: 'Optional Chaining (?.)', channel: 'selva tutorials', language: 'Tamil', duration: '3:54', url: 'https://www.youtube.com/watch?v=63IUiEHv_H0' },
-      { label: 'JS Callbacks & Promises', channel: 'Balachandra', language: 'Tamil', duration: 'First 52m', url: 'https://www.youtube.com/watch?v=5hwdCPRcSMk' },
-      { label: 'TS Async & ES Modules', channel: 'OneStop4All', language: 'English', duration: '52:42', url: 'https://www.youtube.com/watch?v=NHbGhtHKU00' },
-      { label: 'Spread Operator in TS', channel: 'Nicos', language: 'English', duration: '20:27', url: 'https://www.youtube.com/watch?v=QQZL-LdCqNc' }
+      { label: 'Async Code in TypeScript', channel: 'Jack Herrington', language: 'English', duration: '38:48', url: 'https://www.youtube.com/watch?v=VcOMq3LQtBU' },
+      { label: 'TS #14: ES Modules', channel: 'Net Ninja', language: 'English', duration: '6:37', url: 'https://www.youtube.com/watch?v=EpOPR03z4Vw' },
+      { label: 'Spread Operator in Tamil', channel: 'CyberDude', language: 'Tamil', duration: '21:28', url: 'https://www.youtube.com/watch?v=ufOgldNVW0Q' }
     ],
     watchTasks: ['Narrowing guards, keyof/typeof, ?. access, async/modules, spread & Partial/Pick/Omit'],
     practiceTask: 'Code Exercise 3: Student Marks Validator + Partial<Student> unit-test fixture helper.',

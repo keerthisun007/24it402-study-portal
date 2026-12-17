@@ -40,15 +40,25 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'HTML',
     topic: 'Hidden elements (<input type="hidden"> & HTML5 hidden attribute)',
     mappedResourceIds: ['u1-html-forms'],
-    mappedHint: 'wSxEu4p7qSg (Hidden Controls) + j9S5zRkshPs (hidden attr)',
+    mappedHint: 'Prog4Beg #67 Input Type Hidden (SSUgEuSVRjo) + Code With Bubb hidden attr (j9S5zRkshPs)',
     bestVideo: {
-      title: 'HTML Form Controls (Hidden Inputs) + #shorts hidden attribute',
-      channel: 'IEEE PROJECT CENTER',
-      language: 'Tamil',
-      duration: '15:54',
-      url: 'https://www.youtube.com/watch?v=wSxEu4p7qSg',
-      timestampNote: 'Pair w/ j9S5zRkshPs (59s) for <div hidden>'
-    }
+      title: 'HTML Tutorial #67 - Input Type Hidden in HTML Form',
+      channel: 'Programming For Beginners',
+      language: 'English',
+      duration: '4:36',
+      url: 'https://www.youtube.com/watch?v=SSUgEuSVRjo',
+      timestampNote: 'Covers <input type="hidden">'
+    },
+    companionVideos: [
+      {
+        title: "The 'hidden' HTML5 attribute #shorts",
+        channel: 'Code With Bubb',
+        language: 'English',
+        duration: '0:59',
+        url: 'https://www.youtube.com/watch?v=j9S5zRkshPs',
+        timestampNote: '<div hidden> attribute'
+      }
+    ]
   },
   {
     id: 's1-html-headings',
@@ -135,16 +145,32 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     unit: 1,
     section: 'HTML',
     topic: 'Text/password inputs, textarea, checkboxes',
-    mappedResourceIds: ['u1-html-forms'],
-    mappedHint: 'wSxEu4p7qSg (Text & Checkboxes) + _lRbR1jegL8 (Password) + 76Lsyy5XThc (Textarea)',
+    mappedResourceIds: ['u1-html-forms', 'u1-html-main'],
+    mappedHint: 'CyberDude #47 Checkbox (JbaF1wJylbA) + Tamil Dev Password (_lRbR1jegL8) & Textarea (76Lsyy5XThc) + code io Forms',
     bestVideo: {
-      title: 'HTML Textarea Field Explained + Password & Checkboxes (Tamil)',
-      channel: 'Tamil Developer + IEEE',
+      title: '#47 - Handling Checkbox Input Elements - (தமிழில்) | CyberDude Networks',
+      channel: 'CyberDude Networks Pvt. Ltd.',
       language: 'Tamil',
-      duration: '3:26 + 1:48',
-      url: 'https://www.youtube.com/watch?v=76Lsyy5XThc',
-      timestampNote: 'Textarea (3m) · Password: _lRbR1jegL8'
-    }
+      duration: '12:33',
+      url: 'https://www.youtube.com/watch?v=JbaF1wJylbA&t=189s',
+      timestampNote: 'Checkboxes @ 3:09'
+    },
+    companionVideos: [
+      {
+        title: 'HTML Form Password Input Field Explained',
+        channel: 'Tamil Developer',
+        language: 'Tamil',
+        duration: '1:48',
+        url: 'https://www.youtube.com/watch?v=_lRbR1jegL8'
+      },
+      {
+        title: 'HTML Textarea Field Explained',
+        channel: 'Tamil Developer',
+        language: 'Tamil',
+        duration: '3:26',
+        url: 'https://www.youtube.com/watch?v=76Lsyy5XThc'
+      }
+    ]
   },
 
   // ================= UNIT 1 — CSS & BOOTSTRAP =================
@@ -275,8 +301,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '9:37',
       url: 'https://www.youtube.com/watch?v=H1MSkS_mAPk',
-      timestampNote: 'Also #07 NRl7nF4vIFw & #12 khi85Y4ylCw'
-    }
+      timestampNote: 'querySelector() · Companion clips cover getElementById & DOM props'
+    },
+    companionVideos: [
+      {
+        title: '#12 - getElementById() Selector',
+        channel: 'CyberDude Networks Pvt. Ltd.',
+        language: 'Tamil',
+        duration: '22:13',
+        url: 'https://www.youtube.com/watch?v=khi85Y4ylCw'
+      },
+      {
+        title: '#07 - DOM Properties & Methods',
+        channel: 'CyberDude Networks Pvt. Ltd.',
+        language: 'Tamil',
+        duration: '21:49',
+        url: 'https://www.youtube.com/watch?v=NRl7nF4vIFw'
+      }
+    ]
   },
   {
     id: 's1-js-dom-create',
@@ -307,8 +349,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '13:15',
       url: 'https://www.youtube.com/watch?v=ZHNe8gqqCAg&t=81s',
-      timestampNote: 'Starts @ 1:21 · Follow w/ #82 (tWDtAXhcAac)'
-    }
+      timestampNote: 'Starts @ 1:21 · Watch #82 next for bind/call/apply'
+    },
+    companionVideos: [
+      {
+        title: '#82 - Passing this keyword (Best Practices)',
+        channel: 'CyberDude Networks Pvt. Ltd.',
+        language: 'Tamil',
+        duration: '9:07',
+        url: 'https://www.youtube.com/watch?v=tWDtAXhcAac'
+      }
+    ]
   },
   {
     id: 's1-js-oop',
@@ -316,15 +367,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'JavaScript OOP',
     topic: 'Objects, constructors, classes, inheritance, encapsulation (#), polymorphism',
     mappedResourceIds: ['u1-js-oop', 'u1-js-main'],
-    mappedHint: 'Info Techiezz Part 11 JS OOPs (C9vUdIeqrbo)',
+    mappedHint: 'Logic First Tamil OOP (k-U1kvjCNIE) + CyberDude OOP Library App (dWO68DJdxj0)',
     bestVideo: {
-      title: 'JavaScript OOPs Tutorial in Tamil 2026 | Classes, Inheritance & Encapsulation',
-      channel: 'Info Techiezz',
+      title: 'Object Oriented Programming in JS | Inheritance, Get/Set & Overriding',
+      channel: 'Logic First Tamil',
       language: 'Tamil',
-      duration: '36:02',
-      url: 'https://www.youtube.com/watch?v=C9vUdIeqrbo&t=45s',
-      timestampNote: 'Full 36m covers all 4 OOP pillars'
-    }
+      duration: '41:46',
+      url: 'https://www.youtube.com/watch?v=k-U1kvjCNIE',
+      timestampNote: '2:35 Classes · 16:25 Inheritance · 22:25 Overriding · 31:58 Get/Set'
+    },
+    companionVideos: [
+      {
+        title: '#23 - JS OOP Library App (4 Pillars + Encapsulation)',
+        channel: 'CyberDude Networks Pvt. Ltd.',
+        language: 'Tamil',
+        duration: '1:15:04',
+        url: 'https://www.youtube.com/watch?v=dWO68DJdxj0&t=54s'
+      }
+    ]
   },
 
   // ================= UNIT 1 — TYPESCRIPT =================
@@ -350,15 +410,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'TypeScript',
     topic: 'Block, function & global scope',
     mappedResourceIds: ['u1-ts-supplements', 'u1-js-main'],
-    mappedHint: 'GnanJyo Learn TS Scope (-fMLYvh_U0k) + Balachandra Ch 14 (4:15:39)',
+    mappedHint: 'Dave Gray Scope (_E96W6ivHng) + Balachandra Ch 14 Scope (4:15:39 Tamil)',
     bestVideo: {
-      title: 'TypeScript Variables Explained | var vs let vs const | Global/Function/Block Scope',
-      channel: 'GnanJyo Learn',
+      title: 'var let const in Javascript Scope | Global, Function & Block Scope',
+      channel: 'Dave Gray',
       language: 'English',
-      duration: '30:12',
-      url: 'https://www.youtube.com/watch?v=-fMLYvh_U0k',
-      timestampNote: 'Full 30m TS scope drill'
-    }
+      duration: '16:20',
+      url: 'https://www.youtube.com/watch?v=_E96W6ivHng',
+      timestampNote: 'Full 16m scope breakdown (identical in TypeScript)'
+    },
+    companionVideos: [
+      {
+        title: 'Scope Explained (Ch 14 @ 4:15:39)',
+        channel: 'Balachandra',
+        language: 'Tamil',
+        duration: 'Ch 14',
+        url: 'https://www.youtube.com/watch?v=toymwoKBtbM&t=15339s'
+      }
+    ]
   },
   {
     id: 's1-ts-fn-arrow',
@@ -366,16 +435,25 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'TypeScript',
     topic: 'Functions & arrow functions',
     mappedResourceIds: ['u1-ts-main', 'u1-js-main'],
-    mappedHint: 'JVL TS (40:47 Functions) + CyberDude ES6 Arrow Functions (WvyPf0-gIqU)',
+    mappedHint: 'JVL TS Functions (jrFZkfDmq2I&t=2447s) + CyberDude ES6 Arrow Functions (WvyPf0-gIqU)',
     bestVideo: {
-      title: '#10 - ES6+ Arrow Functions in Tamil + JVL TS Functions @ 40:47',
-      channel: 'CyberDude Networks Pvt. Ltd.',
+      title: 'TypeScript Crash Course in Tamil (Typed Functions @ 40:47)',
+      channel: 'JVL code',
       language: 'Tamil',
-      duration: '24:31',
-      url: 'https://www.youtube.com/watch?v=WvyPf0-gIqU&t=319s',
-      timestampNote: 'Arrow syntax @ 5:19 · TS Params @ jrFZkfDmq2I&t=2447s'
+      duration: '3:17:08',
+      url: 'https://www.youtube.com/watch?v=jrFZkfDmq2I&t=2447s',
+      timestampNote: 'Typed Params @ 40:47 · Watch CyberDude clip for arrow syntax'
     },
-    gapNote: 'Apply typed params/return from JVL TS (40:47) onto ES6 arrow function syntax (`const fn = (x: number): number => x * 2`).'
+    companionVideos: [
+      {
+        title: '#10 - ES6+ Arrow Functions in Tamil',
+        channel: 'CyberDude Networks Pvt. Ltd.',
+        language: 'Tamil',
+        duration: '24:31',
+        url: 'https://www.youtube.com/watch?v=WvyPf0-gIqU&t=319s'
+      }
+    ],
+    gapNote: 'Combine typed parameters & return types from JVL TS (40:47) with arrow function syntax (`const fn = (x: number): number => x * 2`).'
   },
   {
     id: 's1-ts-generics',
@@ -399,15 +477,31 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'TypeScript',
     topic: 'typeof, keyof & safe property access',
     mappedResourceIds: ['u1-ts-supplements'],
-    mappedHint: 'PingToPrompt #9 (6:58 typeof & keyof, 8:22 Indexed) + selva ?. (63IUiEHv_H0)',
+    mappedHint: 'Dave Gray Index Signatures & keyof (2eAqXLi8q70) + tapaScript typeof (dHmM4hmbzzQ) + selva ?. (63IUiEHv_H0)',
     bestVideo: {
-      title: 'TypeScript Tutorial #9 - Utility Types, keyof & typeof (Beginners)',
-      channel: 'PingToPrompt',
+      title: 'Typescript Index Signatures, keyof Assertions & Record',
+      channel: 'Dave Gray',
       language: 'English',
-      duration: '14:21',
-      url: 'https://www.youtube.com/watch?v=vGMUaJKRan8&t=418s',
-      timestampNote: 'Starts @ 6:58 · Optional Chaining ?. : 63IUiEHv_H0'
-    }
+      duration: '20:33',
+      url: 'https://www.youtube.com/watch?v=2eAqXLi8q70&t=820s',
+      timestampNote: 'keyof Assertions @ 13:40 · Pair w/ Optional Chaining (?.)'
+    },
+    companionVideos: [
+      {
+        title: 'Optional Chaining (?.) Safe Property Access',
+        channel: 'selva tutorials',
+        language: 'Tamil',
+        duration: '3:54',
+        url: 'https://www.youtube.com/watch?v=63IUiEHv_H0'
+      },
+      {
+        title: '6 Type Narrowing Techniques (typeof @ 4:52)',
+        channel: 'tapaScript by Tapas Adhikary',
+        language: 'English',
+        duration: '38:27',
+        url: 'https://www.youtube.com/watch?v=dHmM4hmbzzQ&t=292s'
+      }
+    ]
   },
   {
     id: 's1-ts-narrowing',
@@ -447,15 +541,31 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'TypeScript',
     topic: 'Modules, asynchronous functions & callbacks',
     mappedResourceIds: ['u1-ts-supplements', 'u1-js-main'],
-    mappedHint: 'OneStop4All TS Part 4 (1:23 Async, 30:54 ES Modules) + Balachandra Callbacks (5hwdCPRcSMk)',
+    mappedHint: 'Jack Herrington Async TS (VcOMq3LQtBU) + Net Ninja TS #14 Modules (EpOPR03z4Vw) + Balachandra Callbacks (5hwdCPRcSMk)',
     bestVideo: {
-      title: 'TypeScript Full Course Part 4 | Async, Modules & Promises',
-      channel: 'OneStop4All',
+      title: 'Mastering async code with Typescript and Javascript',
+      channel: 'Jack Herrington',
       language: 'English',
-      duration: '52:42',
-      url: 'https://www.youtube.com/watch?v=NHbGhtHKU00&t=83s',
-      timestampNote: '1:23 Async/Await · 30:54 Modules · Callbacks: 5hwdCPRcSMk&t=265s'
-    }
+      duration: '38:48',
+      url: 'https://www.youtube.com/watch?v=VcOMq3LQtBU',
+      timestampNote: 'Typed async/await & Promises · Modules & Tamil Callbacks beside'
+    },
+    companionVideos: [
+      {
+        title: 'TypeScript Tutorial #14 - Modules',
+        channel: 'Net Ninja',
+        language: 'English',
+        duration: '6:37',
+        url: 'https://www.youtube.com/watch?v=EpOPR03z4Vw'
+      },
+      {
+        title: 'Asynchronous JS (Callbacks & Promises)',
+        channel: 'Balachandra',
+        language: 'Tamil',
+        duration: '1:35:45',
+        url: 'https://www.youtube.com/watch?v=5hwdCPRcSMk&t=265s'
+      }
+    ]
   },
   {
     id: 's1-ts-compat-spread',
@@ -463,15 +573,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'TypeScript',
     topic: 'Type compatibility & spread operator',
     mappedResourceIds: ['u1-ts-main', 'u1-ts-supplements'],
-    mappedHint: 'JVL TS (23:10 Duck Typing) + Nicos Master Spread Operator (QQZL-LdCqNc)',
+    mappedHint: 'JVL TS Duck Typing (jrFZkfDmq2I&t=1390s) + CyberDude #26 Spread Operator (ufOgldNVW0Q)',
     bestVideo: {
-      title: 'Master Spread Operator with TypeScript (+ JVL TS Duck Typing @ 23:10)',
-      channel: 'Nicos Tsourektsidis',
-      language: 'English',
-      duration: '20:27',
-      url: 'https://www.youtube.com/watch?v=QQZL-LdCqNc&t=81s',
-      timestampNote: 'Spread @ 1:21 · Compatibility: jrFZkfDmq2I&t=1390s'
-    }
+      title: 'TypeScript Crash Course in Tamil (Duck Typing / Type Compatibility @ 23:10)',
+      channel: 'JVL code',
+      language: 'Tamil',
+      duration: '3:17:08',
+      url: 'https://www.youtube.com/watch?v=jrFZkfDmq2I&t=1390s',
+      timestampNote: 'Compatibility @ 23:10 · Watch Spread Operator next'
+    },
+    companionVideos: [
+      {
+        title: '#26 - Learn Javascript Spread Operator in Tamil',
+        channel: 'CyberDude Networks Pvt. Ltd.',
+        language: 'Tamil',
+        duration: '21:28',
+        url: 'https://www.youtube.com/watch?v=ufOgldNVW0Q&t=344s'
+      }
+    ]
   },
   {
     id: 's1-ts-utility-testing',
@@ -479,16 +598,25 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'TypeScript',
     topic: 'Utility types for unit testing',
     mappedResourceIds: ['u1-ts-supplements'],
-    mappedHint: 'PingToPrompt #9 (1:02 Partial/Required/Pick/Omit/Record) + SingleStore TS Jest Mocks (19:26)',
+    mappedHint: 'Dave Gray Utility Types (YN4RoihmVKM) + SingleStore TS Jest Mocks (t8sKU918DDk&t=1166s)',
     bestVideo: {
-      title: '#UnitTesting and #Mocking in #TypeScript with #Jest (Mock Objects @ 19:26)',
-      channel: 'SingleStore',
+      title: 'Typescript Utility Types | TS Beginners Tutorial',
+      channel: 'Dave Gray',
       language: 'English',
-      duration: '42:13',
-      url: 'https://www.youtube.com/watch?v=t8sKU918DDk&t=1166s',
-      timestampNote: 'Combine w/ Utility Types: vGMUaJKRan8&t=62s'
+      duration: '25:11',
+      url: 'https://www.youtube.com/watch?v=YN4RoihmVKM',
+      timestampNote: 'Partial, Pick, Omit, ReturnType · Combine w/ Jest Mocking'
     },
-    gapNote: 'Watch PingToPrompt #9 (vGMUaJKRan8) for Partial/Pick/Omit/ReturnType, then SingleStore (19:26) + Exercise 3 for typed mock builders.'
+    companionVideos: [
+      {
+        title: 'Unit Testing & Mocking in TypeScript with Jest (@ 19:26)',
+        channel: 'SingleStore',
+        language: 'English',
+        duration: '42:13',
+        url: 'https://www.youtube.com/watch?v=t8sKU918DDk&t=1166s'
+      }
+    ],
+    gapNote: 'Watch Dave Gray Utility Types (Partial/Pick/Omit/ReturnType), then SingleStore Jest Mocking (19:26) + Exercise 3 for typed mock builders.'
   },
 
   // ================= UNIT 2 — REACT FOUNDATIONS =================
@@ -585,8 +713,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '10:45:38',
       url: 'https://www.youtube.com/watch?v=01bEb7R-F4s&t=5620s',
-      timestampNote: '1:33:40 – 2:26:49 + JVL Array Updates 3:01:45'
-    }
+      timestampNote: '1:33:40 – 2:26:49 Lists & Filtering'
+    },
+    companionVideos: [
+      {
+        title: 'Immutable Array Add/Remove Updates (@ 3:01:45)',
+        channel: 'JVL code',
+        language: 'Tamil',
+        duration: '12m slice',
+        url: 'https://www.youtube.com/watch?v=EVdh8DCLnA0&t=10905s'
+      }
+    ]
   },
   {
     id: 's2-practice-login',
@@ -654,8 +791,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '22:14',
       url: 'https://www.youtube.com/watch?v=UEH6hs76aVY&t=126s',
-      timestampNote: 'Starts @ 2:06 Uncontrolled · Pair w/ useRef 82ud9Hzg8t4'
-    }
+      timestampNote: 'Starts @ 2:06 Uncontrolled'
+    },
+    companionVideos: [
+      {
+        title: 'React useRef Hook Explained with Examples',
+        channel: 'Tamil Coding Wizard',
+        language: 'Tamil',
+        duration: '18:09',
+        url: 'https://www.youtube.com/watch?v=82ud9Hzg8t4&t=640s'
+      }
+    ]
   },
   {
     id: 's3-rhf-validation',
@@ -670,8 +816,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '19:43',
       url: 'https://www.youtube.com/watch?v=e84wUqogzAA',
-      timestampNote: 'Full 19m RHF v7 · English chapters: 5B3f4I98kHs'
-    }
+      timestampNote: 'Full 19m RHF v7 in Tamil'
+    },
+    companionVideos: [
+      {
+        title: 'React Hook Form Validation Rules (English)',
+        channel: 'Code Complete',
+        language: 'English',
+        duration: '22:27',
+        url: 'https://www.youtube.com/watch?v=5B3f4I98kHs'
+      }
+    ]
   },
   {
     id: 's3-router-core',
@@ -734,8 +889,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'English',
       duration: '38:31',
       url: 'https://www.youtube.com/watch?v=ZEKBDXGnD4s&t=428s',
-      timestampNote: 'Starts @ 7:08 CRUD · Tamil GET/POST: O7DBVCiqrzU'
-    }
+      timestampNote: 'Starts @ 7:08 CRUD'
+    },
+    companionVideos: [
+      {
+        title: 'Mastering Axios in React (GET/POST in Tamil)',
+        channel: 'Tamil Skillhub',
+        language: 'Tamil',
+        duration: '39:09',
+        url: 'https://www.youtube.com/watch?v=O7DBVCiqrzU'
+      }
+    ]
   },
   {
     id: 's3-axios-interceptors',
@@ -750,8 +914,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '39:09',
       url: 'https://www.youtube.com/watch?v=O7DBVCiqrzU',
-      timestampNote: 'Auth headers + Interceptors (also rnlIxQCixrk 12m)'
-    }
+      timestampNote: 'Auth headers + Interceptors'
+    },
+    companionVideos: [
+      {
+        title: 'Session 30: Axios Request/Response Interceptors (YouTube)',
+        channel: 'Tekcasts Tamil',
+        language: 'Tamil',
+        duration: '12:22',
+        url: 'https://www.youtube.com/watch?v=rnlIxQCixrk'
+      }
+    ]
   },
   {
     id: 's3-rxjs',
@@ -766,8 +939,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'English',
       duration: '37:41',
       url: 'https://www.youtube.com/watch?v=yJdh1_FbtjU&t=450s',
-      timestampNote: '7:30 Observable · 20:35 vs Promises · Tamil: IaNGI_3JFP8'
-    }
+      timestampNote: '7:30 Observable · 20:35 vs Promises'
+    },
+    companionVideos: [
+      {
+        title: 'Observable Concept Explained in Tamil',
+        channel: 'Code நண்பன்',
+        language: 'Tamil',
+        duration: '23:02',
+        url: 'https://www.youtube.com/watch?v=IaNGI_3JFP8'
+      }
+    ]
   },
   {
     id: 's3-practice-api-summary',
@@ -800,8 +982,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '22:14',
       url: 'https://www.youtube.com/watch?v=UEH6hs76aVY',
-      timestampNote: 'Compare w/ useRef DOM access: 82ud9Hzg8t4&t=640s'
-    }
+      timestampNote: 'Controlled vs Uncontrolled'
+    },
+    companionVideos: [
+      {
+        title: 'React useRef Hook DOM Access',
+        channel: 'Tamil Coding Wizard',
+        language: 'Tamil',
+        duration: '18:09',
+        url: 'https://www.youtube.com/watch?v=82ud9Hzg8t4&t=640s'
+      }
+    ]
   },
 
   // ================= UNIT 4 — ADVANCED REACT =================
@@ -818,8 +1009,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '13:54',
       url: 'https://www.youtube.com/watch?v=hyedI-Q5aLs',
-      timestampNote: 'Prereq Class syntax: EVdh8DCLnA0&t=4311s'
-    }
+      timestampNote: 'getDerivedStateFromError · Class prereq next'
+    },
+    companionVideos: [
+      {
+        title: 'Class Component Syntax Prereq (@ 1:11:51)',
+        channel: 'JVL code',
+        language: 'Tamil',
+        duration: '18m slice',
+        url: 'https://www.youtube.com/watch?v=EVdh8DCLnA0&t=4311s'
+      },
+      {
+        title: 'React Error Boundary & Limitations (Tamil)',
+        channel: 'Code Tamizha Code',
+        language: 'Tamil',
+        duration: '21:56',
+        url: 'https://www.youtube.com/watch?v=G6j3mIXiyRY'
+      }
+    ]
   },
   {
     id: 's4-hoc',
@@ -834,8 +1041,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '11:38',
       url: 'https://www.youtube.com/watch?v=J8Si-ZfE4RE',
-      timestampNote: 'For full rules & props spreading: Codevolution rsBQj6X7UK8'
-    }
+      timestampNote: 'Intro in Tamil · Rules & prop spreading next'
+    },
+    companionVideos: [
+      {
+        title: 'ReactJS #34 - Higher Order Components (Part 2 Props)',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '12:38',
+        url: 'https://www.youtube.com/watch?v=rsBQj6X7UK8'
+      }
+    ]
   },
   {
     id: 's4-hoc-vs-rp',
@@ -845,13 +1061,22 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     mappedResourceIds: ['u4-hoc-renderprops'],
     mappedHint: 'Codevolution #36–37 Render Props (NdapMDgNhtE & EZil2OTyB4w)',
     bestVideo: {
-      title: 'ReactJS Tutorial - 36 & 37 - Render Props vs HOC',
+      title: 'ReactJS Tutorial - 36 - Render Props (Part 1)',
       channel: 'Codevolution',
       language: 'English',
-      duration: '4:57 + 11:09',
+      duration: '4:57',
       url: 'https://www.youtube.com/watch?v=NdapMDgNhtE',
-      timestampNote: 'Follow w/ Part 2 (EZil2OTyB4w, 11:09)'
-    }
+      timestampNote: 'Part 1 Intro · Watch Part 2 next'
+    },
+    companionVideos: [
+      {
+        title: 'ReactJS Tutorial - 37 - Render Props (Part 2)',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '11:09',
+        url: 'https://www.youtube.com/watch?v=EZil2OTyB4w'
+      }
+    ]
   },
   {
     id: 's4-perf-lazy',
@@ -866,8 +1091,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '11:05',
       url: 'https://www.youtube.com/watch?v=LV9wRhA0UCs',
-      timestampNote: 'Route lazy loading in Router v7: yHb3Xmc0wCg (6m)'
-    }
+      timestampNote: 'React.lazy() & Suspense'
+    },
+    companionVideos: [
+      {
+        title: '#17 - React Router Lazy Loading in Tamil',
+        channel: 'Tech with Mathan',
+        language: 'Tamil',
+        duration: '6:21',
+        url: 'https://www.youtube.com/watch?v=yHb3Xmc0wCg'
+      }
+    ]
   },
   {
     id: 's4-react-query',
@@ -882,8 +1116,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'English',
       duration: '47:41',
       url: 'https://www.youtube.com/watch?v=Hu1dtgK_CkU&t=399s',
-      timestampNote: 'Starts @ 6:39 · Tamil overview: jrUxRDHhBEg'
-    }
+      timestampNote: 'Starts @ 6:39 (v5 syntax)'
+    },
+    companionVideos: [
+      {
+        title: 'How to Use React Query in Tamil (Ep18)',
+        channel: 'Anton Francis Jeejo',
+        language: 'Tamil',
+        duration: '36:45',
+        url: 'https://www.youtube.com/watch?v=jrUxRDHhBEg'
+      },
+      {
+        title: 'TanStack Query Refetch & Lazy Queries (@ 11:51)',
+        channel: 'PedroTech',
+        language: 'English',
+        duration: '41:29',
+        url: 'https://www.youtube.com/watch?v=mqV5OvbyXcM&t=711s'
+      }
+    ]
   },
   {
     id: 's4-practice-hoc-border',
@@ -913,13 +1163,29 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     mappedResourceIds: ['u5-testing'],
     mappedHint: 'Codevolution Testing #8 First Test, #12 describe Grouping, #15 Assertions/Matchers',
     bestVideo: {
-      title: 'React Testing Tutorial - 12 - Grouping Tests & #15 Assertions (Codevolution)',
+      title: 'React Testing Tutorial - 12 - Grouping Tests (describe)',
       channel: 'Codevolution',
       language: 'English',
-      duration: '4:58 + 6:55',
+      duration: '4:58',
       url: 'https://www.youtube.com/watch?v=5Zw6P_2fad0',
-      timestampNote: 'Also #8 R6Opu2K6xbk & #15 GiPXVB-lL7w'
-    }
+      timestampNote: 'Grouping tests · First Test & Matchers next'
+    },
+    companionVideos: [
+      {
+        title: 'React Testing #8 - Your First Test',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '7:21',
+        url: 'https://www.youtube.com/watch?v=R6Opu2K6xbk'
+      },
+      {
+        title: 'React Testing #15 - Assertions & Matchers',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '6:55',
+        url: 'https://www.youtube.com/watch?v=GiPXVB-lL7w'
+      }
+    ]
   },
   {
     id: 's5-rtl-queries',
@@ -934,8 +1200,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '34:27',
       url: 'https://www.youtube.com/watch?v=8ODJ2GpXJsY&t=957s',
-      timestampNote: 'Starts @ 15:57 · Deep queries: Veaql3noyyo'
-    }
+      timestampNote: 'Starts @ 15:57 · Deep RTL queries next'
+    },
+    companionVideos: [
+      {
+        title: 'React Testing #18 - getByRole Queries',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '10:02',
+        url: 'https://www.youtube.com/watch?v=Veaql3noyyo'
+      }
+    ]
   },
   {
     id: 's5-context-api',
@@ -950,8 +1225,17 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '24:37',
       url: 'https://www.youtube.com/watch?v=EZfPt9P3eLs&t=330s',
-      timestampNote: '5:30 Setup · 18:20 Consumer · Updates: fGUjIctl09s'
-    }
+      timestampNote: '5:30 Setup · 18:20 Consumer'
+    },
+    companionVideos: [
+      {
+        title: 'React Context API Full Course (Updates & When to Use)',
+        channel: 'JVL code',
+        language: 'Tamil',
+        duration: '59:32',
+        url: 'https://www.youtube.com/watch?v=fGUjIctl09s&t=1704s'
+      }
+    ]
   },
   {
     id: 's5-redux-core',
@@ -966,8 +1250,24 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
       language: 'Tamil',
       duration: '29:40',
       url: 'https://www.youtube.com/watch?v=BBFzDkSe2Ls',
-      timestampNote: 'Follow Data Flow ozw-1tC769M first; Hooks NxP1TbPoXnQ after'
-    }
+      timestampNote: 'Store, Actions & Reducers · Data Flow & Hooks beside'
+    },
+    companionVideos: [
+      {
+        title: 'Session 23: Redux Data Flow',
+        channel: 'Tekcasts Tamil',
+        language: 'Tamil',
+        duration: '12:13',
+        url: 'https://www.youtube.com/watch?v=ozw-1tC769M'
+      },
+      {
+        title: 'Session 29: useSelector & useDispatch',
+        channel: 'Tekcasts Tamil',
+        language: 'Tamil',
+        duration: '12:06',
+        url: 'https://www.youtube.com/watch?v=NxP1TbPoXnQ'
+      }
+    ]
   },
   {
     id: 's5-redux-thunk',

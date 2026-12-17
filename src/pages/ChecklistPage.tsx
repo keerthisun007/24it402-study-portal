@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowUpRight, Check, CheckCheck } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, Check, CheckCheck, RotateCcw, Star } from 'lucide-react';
 import { SYLLABUS_ITEMS } from '../data/syllabus';
 import { ROADMAP_ENTRIES } from '../data/roadmap';
 import { UnitNumber } from '../types/course';
@@ -9,8 +9,9 @@ export function ChecklistPage() {
   const [unitFilter, setUnitFilter] = useState<'all' | UnitNumber>('all');
   const [onlyGaps, setOnlyGaps] = useState(false);
   const [onlyPractice, setOnlyPractice] = useState(false);
+  const [onlyReview, setOnlyReview] = useState(false);
   const [search, setSearch] = useState('');
-  const { state, toggleItem, setAllInUnitTheory } = useProgress();
+  const { state, toggleItem, cycleConfidence, setAllInUnitTheory, stats } = useProgress();
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -18,15 +19,17 @@ export function ChecklistPage() {
       if (unitFilter !== 'all' && item.unit !== unitFilter) return false;
       if (onlyGaps && !item.gapNote) return false;
       if (onlyPractice && !item.isPractice) return false;
+      if (onlyReview && state.confidenceByTopic[item.id] !== 'review') return false;
       if (!q) return true;
       return (
         item.topic.toLowerCase().includes(q) ||
         item.section.toLowerCase().includes(q) ||
-        item.mappedHint.toLowerCase().includes(q) ||
+        item.bestVideo.title.toLowerCase().includes(q) ||
+        item.bestVideo.channel.toLowerCase().includes(q) ||
         (item.gapNote?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [unitFilter, onlyGaps, onlyPractice, search]);
+  }, [unitFilter, onlyGaps, onlyPractice, onlyReview, search, state.confidenceByTopic]);
 
   const gapCount = SYLLABUS_ITEMS.filter(s => Boolean(s.gapNote)).length;
 
@@ -34,10 +37,10 @@ export function ChecklistPage() {
     <div className="stack-md">
       <header className="view-header">
         <div>
-          <h1 className="view-title">B. Complete Syllabus Coverage Checklist &amp; Gaps</h1>
+          <h1 className="view-title">B. Complete Syllabus Coverage Checklist &amp; Mastery</h1>
           <p className="view-lead">
-            Every verified syllabus topic and unit Practice prompt mapped to curated resources. Track both{' '}
-            <strong>Theory Exam Readiness</strong> and <strong>Hands-on Lab Coding</strong> independently.
+            All {SYLLABUS_ITEMS.length} syllabus topics mapped to verified YouTube lessons. Track{' '}
+            <strong>Theory</strong>, <strong>Lab Coding</strong>, and <strong>Mastery / Revision</strong> independently.
           </p>
         </div>
         {unitFilter !== 'all' && (
@@ -59,7 +62,7 @@ export function ChecklistPage() {
       <div className="callout callout-ochre" style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
         <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
         <div>
-          <strong>Honest Gap Transparency ({gapCount} flagged items):</strong> Rather than pretending every single video shows every sub-question word-for-word (such as TypeScript utility types for unit testing, <code className="mono">withBorder</code> HOCs, or HTML <code className="mono">textarea</code>/<code className="mono">action</code> attributes), every subtle gap is marked directly below with the exact Exercise or study drill that closes it.
+          <strong>Honest Gap Transparency ({gapCount} combined-skill items):</strong> Topics requiring combining concepts or college-specific prompts (TS typed arrow functions, utility types in Jest, domain Student Roles list, <code className="mono">withBorder</code> HOC, and Auth/Counter reducers) are paired directly with targeted Lab Exercises and live Sandboxes.
         </div>
       </div>
 
@@ -86,6 +89,16 @@ export function ChecklistPage() {
 
         <button
           type="button"
+          className={`btn btn-sm ${onlyReview ? 'btn-primary' : ''}`}
+          style={onlyReview ? { background: 'var(--nb-peach)' } : undefined}
+          onClick={() => setOnlyReview(v => !v)}
+          aria-pressed={onlyReview}
+        >
+          Needs Revision ({stats.reviewCount})
+        </button>
+
+        <button
+          type="button"
           className={`btn btn-sm ${onlyGaps ? 'btn-primary' : ''}`}
           onClick={() => setOnlyGaps(v => !v)}
           aria-pressed={onlyGaps}
@@ -105,7 +118,7 @@ export function ChecklistPage() {
         <input
           type="search"
           className="input-control"
-          placeholder="Filter syllabus topics..."
+          placeholder="Filter syllabus topics or channels..."
           value={search}
           onChange={e => setSearch(e.target.value)}
           style={{ flex: '1 1 200px' }}
@@ -119,16 +132,18 @@ export function ChecklistPage() {
             <tr>
               <th style={{ width: '54px' }}>Theory</th>
               <th style={{ width: '52px' }}>Lab</th>
+              <th style={{ width: '94px' }}>Mastery</th>
               <th style={{ width: '13%' }}>Unit / Area</th>
-              <th style={{ width: '24%' }}>Verified Syllabus Topic</th>
-              <th style={{ width: '32%' }}>Best YT Video to Watch</th>
-              <th style={{ width: '20%' }}>Gaps / Notes</th>
+              <th style={{ width: '21%' }}>Verified Syllabus Topic</th>
+              <th style={{ width: '32%' }}>Verified YouTube Lessons</th>
+              <th style={{ width: '17%' }}>Status / Notes</th>
             </tr>
           </thead>
           <tbody>
             {filtered.map(item => {
               const theoryOk = state.theoryDone.includes(item.id);
               const labOk = state.labDone.includes(item.id);
+              const conf = state.confidenceByTopic[item.id];
               const linkedResources = ROADMAP_ENTRIES.filter(r => item.mappedResourceIds.includes(r.id));
               return (
                 <tr key={item.id} className={theoryOk && labOk ? 'is-done' : ''}>
@@ -165,7 +180,39 @@ export function ChecklistPage() {
                     </button>
                   </td>
                   <td>
-                    <div className="mono" style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--accent-cobalt)' }}>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      style={{
+                        width: '100%',
+                        fontSize: '11.5px',
+                        padding: '3px 6px',
+                        ...(conf === 'mastered'
+                          ? { background: 'var(--nb-mint)', color: '#111111' }
+                          : conf === 'review'
+                            ? { background: 'var(--nb-peach)', color: '#111111' }
+                            : {})
+                      }}
+                      onClick={() => cycleConfidence(item.id)}
+                      title="Click to cycle: Rate -> Mastered -> Revise"
+                    >
+                      {conf === 'mastered' ? (
+                        <>
+                          <Star size={11} />
+                          <span>Master</span>
+                        </>
+                      ) : conf === 'review' ? (
+                        <>
+                          <RotateCcw size={11} />
+                          <span>Revise</span>
+                        </>
+                      ) : (
+                        <span>Rate</span>
+                      )}
+                    </button>
+                  </td>
+                  <td>
+                    <div className="mono" style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--accent-cobalt)' }}>
                       Unit {item.unit}
                     </div>
                     <div style={{ fontSize: '12px', color: 'var(--ink-secondary)', marginTop: '2px' }}>{item.section}</div>
@@ -175,7 +222,7 @@ export function ChecklistPage() {
                       </span>
                     )}
                   </td>
-                  <td style={{ fontWeight: 500, fontSize: '13px' }}>{item.topic}</td>
+                  <td style={{ fontWeight: 600, fontSize: '13px' }}>{item.topic}</td>
                   <td>
                     <div className="stack-sm">
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', alignItems: 'center' }}>
@@ -192,11 +239,28 @@ export function ChecklistPage() {
                         target="_blank"
                         rel="noreferrer"
                         className="btn btn-sm btn-primary"
-                        style={{ alignSelf: 'flex-start', height: 'auto', minHeight: 28, padding: '4px 10px', textAlign: 'left' }}
+                        style={{ alignSelf: 'flex-start', textAlign: 'left' }}
                       >
                         <span>{item.bestVideo.title}</span>
                         <ArrowUpRight size={13} style={{ flexShrink: 0 }} />
                       </a>
+                      {item.companionVideos && item.companionVideos.length > 0 && (
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                          {item.companionVideos.map(cv => (
+                            <a
+                              key={cv.url}
+                              href={cv.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-sm"
+                              style={{ fontSize: '11.5px', padding: '3px 8px', textAlign: 'left' }}
+                            >
+                              <span>+ {cv.title} ({cv.language === 'Tamil' ? 'TA' : 'EN'} · {cv.duration})</span>
+                              <ArrowUpRight size={11} style={{ flexShrink: 0 }} />
+                            </a>
+                          ))}
+                        </div>
+                      )}
                       {item.bestVideo.timestampNote && (
                         <div className="mono" style={{ fontSize: '11.5px', color: 'var(--accent-cobalt)' }}>
                           {item.bestVideo.timestampNote}
@@ -204,7 +268,7 @@ export function ChecklistPage() {
                       )}
                       {linkedResources.length > 1 && (
                         <div style={{ fontSize: '11.5px', color: 'var(--ink-tertiary)' }}>
-                          Also in: {item.mappedHint}
+                          Playlist resources: {linkedResources.map(r => r.channel.split('+')[0].trim()).join(' + ')}
                         </div>
                       )}
                     </div>
@@ -230,13 +294,14 @@ export function ChecklistPage() {
         {filtered.map(item => {
           const theoryOk = state.theoryDone.includes(item.id);
           const labOk = state.labDone.includes(item.id);
+          const conf = state.confidenceByTopic[item.id];
           return (
             <article key={item.id} className="panel stack-sm">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span className="mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent-cobalt)' }}>
+                <span className="mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-cobalt)' }}>
                   UNIT {item.unit} · {item.section}
                 </span>
-                <div style={{ display: 'flex', gap: '6px' }}>
+                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                   <button
                     type="button"
                     className={`btn btn-sm ${theoryOk ? 'btn-primary' : ''}`}
@@ -255,14 +320,28 @@ export function ChecklistPage() {
                     {labOk ? <Check size={13} /> : null}
                     <span>Lab</span>
                   </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    style={
+                      conf === 'mastered'
+                        ? { background: 'var(--nb-mint)', color: '#111111' }
+                        : conf === 'review'
+                          ? { background: 'var(--nb-peach)', color: '#111111' }
+                          : undefined
+                    }
+                    onClick={() => cycleConfidence(item.id)}
+                  >
+                    {conf === 'mastered' ? 'Master' : conf === 'review' ? 'Revise' : 'Rate'}
+                  </button>
                 </div>
               </div>
-              <div style={{ fontWeight: 600, fontSize: '14px' }}>{item.topic}</div>
+              <div style={{ fontWeight: 700, fontSize: '14px' }}>{item.topic}</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                 <span className={`badge ${item.bestVideo.language === 'Tamil' ? 'badge-tamil' : 'badge-english'}`}>
                   {item.bestVideo.language}
                 </span>
-                <span style={{ fontSize: '12.5px', fontWeight: 500 }}>{item.bestVideo.channel}</span>
+                <span style={{ fontSize: '12.5px', fontWeight: 600 }}>{item.bestVideo.channel}</span>
                 <span className="mono" style={{ fontSize: '11.5px', color: 'var(--ink-tertiary)' }}>
                   ({item.bestVideo.duration})
                 </span>
@@ -272,11 +351,24 @@ export function ChecklistPage() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-sm btn-primary"
-                style={{ alignSelf: 'flex-start', height: 'auto', minHeight: 32, padding: '6px 10px' }}
+                style={{ alignSelf: 'flex-start', textAlign: 'left' }}
               >
                 <span>Watch: {item.bestVideo.title}</span>
                 <ArrowUpRight size={13} style={{ flexShrink: 0 }} />
               </a>
+              {item.companionVideos && item.companionVideos.map(cv => (
+                <a
+                  key={cv.url}
+                  href={cv.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-sm"
+                  style={{ alignSelf: 'flex-start', textAlign: 'left', fontSize: '12px' }}
+                >
+                  <span>+ {cv.title} ({cv.language === 'Tamil' ? 'TA' : 'EN'})</span>
+                  <ArrowUpRight size={12} style={{ flexShrink: 0 }} />
+                </a>
+              ))}
               {item.bestVideo.timestampNote && (
                 <div className="mono" style={{ fontSize: '11.5px', color: 'var(--accent-cobalt)' }}>
                   {item.bestVideo.timestampNote}

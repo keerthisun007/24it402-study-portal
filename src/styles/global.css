@@ -625,6 +625,94 @@ textarea:focus-visible {
   gap: 16px;
 }
 
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tracker-tile {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid #111111;
+  background: var(--surface-canvas);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.habit-strip {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.habit-cell {
+  border: 2px solid #111111;
+  border-radius: 4px;
+  padding: 4px 2px;
+  text-align: center;
+  background: var(--surface-paper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--ink-secondary);
+}
+
+.habit-cell.is-active {
+  background: var(--nb-sky);
+  color: #111111;
+  font-weight: 700;
+}
+
+.habit-cell.is-goal {
+  background: var(--nb-mint);
+  color: #111111;
+  font-weight: 700;
+}
+
+.habit-cell.is-today {
+  outline: 2.5px solid var(--accent-cobalt);
+  outline-offset: 1px;
+}
+
+.unit-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.unit-mini-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border: 2px solid #111111;
+  border-radius: var(--radius-sm);
+  background: var(--surface-paper);
+  box-shadow: 2px 2px 0px #111111;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.unit-mini-btn.active {
+  background: var(--nb-yellow);
+}
+
+.unit-mini-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.watch-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
 .stack-sm {
   display: flex;
   flex-direction: column;
@@ -741,8 +829,21 @@ textarea:focus-visible {
   }
 
   .grid-2,
-  .grid-3 {
+  .grid-3,
+  .grid-4 {
     grid-template-columns: 1fr;
+  }
+
+  .habit-strip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .unit-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .watch-cluster {
+    justify-content: flex-start;
   }
 }
 

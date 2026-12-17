@@ -51,6 +51,7 @@ export interface SyllabusItem {
   isPractice?: boolean;
   mappedResourceIds: string[];
   bestVideo: BestVideoAttachment;
+  companionVideos?: BestVideoAttachment[];
   mappedHint: string;
   gapNote?: string;
 }

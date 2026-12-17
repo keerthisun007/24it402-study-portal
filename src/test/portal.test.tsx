@@ -51,6 +51,13 @@ describe('24IT402 Data Integrity', () => {
       expect(item.bestVideo.url).toMatch(/^https:\/\/www\.youtube\.com\/(watch\?v=|playlist\?list=)/);
       expect(item.bestVideo.title.length).toBeGreaterThan(5);
       expect(item.bestVideo.channel.length).toBeGreaterThan(1);
+      if (item.companionVideos) {
+        for (const cv of item.companionVideos) {
+          expect(cv.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
+          expect(cv.title.length).toBeGreaterThan(3);
+          expect(cv.channel.length).toBeGreaterThan(1);
+        }
+      }
     }
   });
 
@@ -101,17 +108,44 @@ describe('Unit 5 Classic Redux Reducers', () => {
 });
 
 describe('24IT402 Portal Navigation & Live Sandboxes', () => {
-  test('renders Start With These & Unit tabs on home and navigates cleanly to Plan and Labs', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  test('renders Daily Tracker, Start With These & Unit tabs on home and navigates cleanly', () => {
     window.location.hash = '#/';
     render(<App />);
+    expect(screen.getByText(/Your Study Streak & Mastery Tracker/i)).toBeInTheDocument();
     expect(screen.getByText(/E\. Start With These/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Unit 1/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /Unit 1/i }).length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole('link', { name: /6-Week Study Plan/i }));
     expect(screen.getByRole('heading', { level: 1, name: /6-Week Study Plan/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('link', { name: /Labs & Exercises/i }));
     expect(screen.getByRole('heading', { level: 1, name: /Practice Labs & Final Project/i })).toBeInTheDocument();
+  });
+
+  test('tracks daily study minutes, streak, and spaced revision mastery cycle', () => {
+    window.location.hash = '#/';
+    render(<App />);
+
+    // Log 15 minutes from quick logger button -> increments streak & today's minutes
+    const logBtns = screen.getAllByRole('button', { name: /15m/i });
+    fireEvent.click(logBtns[0]);
+    expect(screen.getAllByText(/15\/90m/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/^1 day$/i)).toBeInTheDocument();
+
+    // Cycle first topic confidence: Rate -> Master -> Revise, then filter Needs Revision
+    const rateButtons = screen.getAllByRole('button', { name: /^Rate$/i });
+    fireEvent.click(rateButtons[0]);
+    expect(screen.getAllByRole('button', { name: /Master/i }).length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: /^Master$/i }));
+    expect(screen.getByRole('button', { name: /Revise/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Needs Revision \(1\)/i }));
+    expect(screen.getByText(/Topics Marked "Revise" \(1\)/i)).toBeInTheDocument();
   });
 
   test('live ErrorBoundary catches crash and recovers while keeping sibling alive', () => {

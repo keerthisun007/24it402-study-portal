@@ -62,20 +62,21 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
     id: 'u1-html-forms',
     unit: 1,
     topic: 'HTML Forms, GET/POST, Action, Password, Textarea, Checkboxes & Hidden Controls',
-    title: 'HTML Form Controls (Tamil) + #20 HTML5 Forms + Tamil Developer Password/Textarea + hidden #shorts',
-    channel: 'IEEE PROJECT CENTER + CyberDude + Tamil Developer + Code With Bubb',
+    title: '#20 HTML5 Forms (CyberDude) + Checkbox/Password/Textarea/Hidden Form Clips',
+    channel: 'CyberDude + Tamil Developer + Programming For Beginners + Code With Bubb',
     language: 'Tamil + English',
-    duration: 'Short targeted clips (~30 min total)',
-    directUrl: 'https://www.youtube.com/watch?v=wSxEu4p7qSg',
+    duration: 'Short targeted clips (~32 min total)',
+    directUrl: 'https://www.youtube.com/watch?v=l5_g2_D4N-g',
     additionalLinks: [
-      { label: '#20 HTML5 Forms (GET/POST)', url: 'https://www.youtube.com/watch?v=l5_g2_D4N-g', duration: '9:31', channel: 'CyberDude Networks Pvt. Ltd.', language: 'Tamil' },
+      { label: '#47 Handling Checkbox Input Elements (Tamil)', url: 'https://www.youtube.com/watch?v=JbaF1wJylbA', duration: '12:33', channel: 'CyberDude Networks Pvt. Ltd.', language: 'Tamil' },
       { label: 'HTML Form Password Input Field', url: 'https://www.youtube.com/watch?v=_lRbR1jegL8', duration: '1:48', channel: 'Tamil Developer', language: 'Tamil' },
       { label: 'HTML Textarea Field Explained', url: 'https://www.youtube.com/watch?v=76Lsyy5XThc', duration: '3:26', channel: 'Tamil Developer', language: 'Tamil' },
-      { label: "The 'hidden' HTML attribute #shorts", url: 'https://www.youtube.com/watch?v=j9S5zRkshPs', duration: '0:59', channel: 'Code With Bubb', language: 'English' }
+      { label: '#67 Input Type Hidden in HTML Form', url: 'https://www.youtube.com/watch?v=SSUgEuSVRjo', duration: '4:36', channel: 'Programming For Beginners', language: 'English' },
+      { label: "The 'hidden' HTML5 attribute #shorts", url: 'https://www.youtube.com/watch?v=j9S5zRkshPs', duration: '0:59', channel: 'Code With Bubb', language: 'English' }
     ],
-    chaptersNote: 'No chapters needed — each clip teaches one form sub-topic cleanly (Checkboxes/Hidden inputs, GET/POST, Password, Textarea, global hidden attr).',
+    chaptersNote: 'Focused single-topic clips from established Tamil & English creators covering GET/POST, action, checkboxes, password, textarea, and hidden fields.',
     chapters: [],
-    whySelected: 'Zero-bloat dedicated Tamil clips covering every single HTML form control in the syllabus.'
+    whySelected: 'High-clarity dedicated form clips covering every HTML form attribute and input control in the syllabus.'
   },
   {
     id: 'u1-css-main',
@@ -192,26 +193,27 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
     id: 'u1-js-oop',
     unit: 1,
     topic: 'JS OOP: Objects, Constructors, this, Classes, Inheritance, Encapsulation (#), Polymorphism',
-    title: "JavaScript OOPs Tutorial (Info Techiezz, 36m) + #81 Understanding JS 'this' keyword (CyberDude, 13m)",
-    channel: 'Info Techiezz + CyberDude Networks Pvt. Ltd.',
+    title: "Object Oriented Programming in JS (Logic First Tamil, 41m) + CyberDude OOP Library App + 'this' #81–#82",
+    channel: 'Logic First Tamil + CyberDude Networks Pvt. Ltd.',
     language: 'Tamil',
-    duration: '36:02 + 13:15',
-    directUrl: 'https://www.youtube.com/watch?v=C9vUdIeqrbo',
+    duration: '41:46 + 1:15:04 + 22m this clips',
+    directUrl: 'https://www.youtube.com/watch?v=k-U1kvjCNIE',
     additionalLinks: [
+      { label: '#23 Building a Library App using JS OOP (4 Pillars in Tamil)', url: 'https://www.youtube.com/watch?v=dWO68DJdxj0', duration: '1:15:04', channel: 'CyberDude Networks Pvt. Ltd.', language: 'Tamil' },
       { label: "#81 Understanding JavaScript 'this' keyword", url: 'https://www.youtube.com/watch?v=ZHNe8gqqCAg', duration: '13:15', channel: 'CyberDude Networks Pvt. Ltd.', language: 'Tamil' },
       { label: '#82 Passing this keyword (call/apply/bind/arrow)', url: 'https://www.youtube.com/watch?v=tWDtAXhcAac', duration: '9:07', channel: 'CyberDude Networks Pvt. Ltd.', language: 'Tamil' }
     ],
     chapters: [
-      { time: '0:45', seconds: 45, label: '4 Pillars of OOP' },
-      { time: '2:00', seconds: 120, label: 'ES6 Classes' },
-      { time: '5:00', seconds: 300, label: 'Constructor, Methods & this' },
-      { time: '8:00', seconds: 480, label: 'Inheritance (extends/super)' },
-      { time: '12:00', seconds: 720, label: 'Encapsulation (# Private Fields)' },
-      { time: '15:00', seconds: 900, label: 'Polymorphism (Overriding)' },
-      { time: '18:00', seconds: 1080, label: 'Prototypes' },
-      { time: '1:21', seconds: 81, label: 'this in Objects/Functions (#81)', videoId: 'ZHNe8gqqCAg' }
+      { time: '0:00', seconds: 0, label: 'Object recap (Logic First)' },
+      { time: '1:19', seconds: 79, label: "Using 'this'" },
+      { time: '2:35', seconds: 155, label: 'Classes & constructors' },
+      { time: '16:25', seconds: 985, label: 'Inheritance (extends/super)' },
+      { time: '22:25', seconds: 1345, label: 'Overriding (Polymorphism)' },
+      { time: '25:34', seconds: 1534, label: 'Prototype' },
+      { time: '31:58', seconds: 1918, label: 'Get & Set (Encapsulation)' },
+      { time: '1:21', seconds: 81, label: 'this binding deep dive (#81)', videoId: 'ZHNe8gqqCAg' }
     ],
-    whySelected: 'Covers all 4 OOP pillars, `#` private fields, `extends`/`super`, and full `this` keyword binding rules (`#81` & `#82`) completely in Tamil.'
+    whySelected: 'Trusted Tamil instruction by Logic First Tamil & CyberDude covering all 4 OOP pillars, getters/setters, overriding, and full `this` binding rules.'
   },
   {
     id: 'u1-ts-main',
@@ -245,19 +247,20 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
     id: 'u1-ts-supplements',
     unit: 1,
     topic: 'TS Advanced Supplements: Scope, Type Narrowing, keyof/typeof, Safe Property Access, Utility Types, Modules/Async, Spread',
-    title: 'Focused TS Supplement Bundle (Scope, Narrowing, keyof/typeof, Utility Types, Async/Modules, Spread)',
-    channel: 'GnanJyo Learn · tapaScript · PingToPrompt (+ Dave Gray) · OneStop4All · Nicos · selva tutorials · SingleStore',
+    title: 'Curated High-Trust TS Supplements (Dave Gray, tapaScript, Jack Herrington, Net Ninja, CyberDude, selva, SingleStore)',
+    channel: 'Dave Gray · tapaScript · Jack Herrington · Net Ninja · CyberDude · selva tutorials · SingleStore',
     language: 'Tamil + English',
-    duration: 'Short focused clips (~2h40m total)',
+    duration: 'Focused clips (~2h35m total)',
     directUrl: 'https://www.youtube.com/watch?v=dHmM4hmbzzQ',
     additionalLinks: [
-      { label: '1. TS Scope (var/let/const: Global, Function, Block)', url: 'https://www.youtube.com/watch?v=-fMLYvh_U0k', duration: '30:12', channel: 'GnanJyo Learn', language: 'English' },
+      { label: '1. Global, Function & Block Scope (var/let/const)', url: 'https://www.youtube.com/watch?v=_E96W6ivHng', duration: '16:20', channel: 'Dave Gray', language: 'English' },
       { label: '2. Optional Chaining (?.) Safe Property Access', url: 'https://www.youtube.com/watch?v=63IUiEHv_H0', duration: '3:54', channel: 'selva tutorials', language: 'Tamil' },
-      { label: '3. Utility Types, keyof & typeof (#9)', url: 'https://www.youtube.com/watch?v=vGMUaJKRan8', duration: '14:21', channel: 'PingToPrompt', language: 'English' },
-      { label: '4. Deeper Utility Types (Parameters/Awaited)', url: 'https://www.youtube.com/watch?v=YN4RoihmVKM', duration: '25:11', channel: 'Dave Gray', language: 'English' },
-      { label: '5. TS Part 4: Async/Await & ES Modules', url: 'https://www.youtube.com/watch?v=NHbGhtHKU00', duration: '52:42', channel: 'OneStop4All', language: 'English' },
-      { label: '6. Master Spread Operator with TypeScript', url: 'https://www.youtube.com/watch?v=QQZL-LdCqNc', duration: '20:27', channel: 'Nicos Tsourektsidis', language: 'English' },
-      { label: '7. Mocking & UnitTesting in TypeScript with Jest', url: 'https://www.youtube.com/watch?v=t8sKU918DDk', duration: '42:13', channel: 'SingleStore', language: 'English' }
+      { label: '3. Index Signatures & keyof Assertions', url: 'https://www.youtube.com/watch?v=2eAqXLi8q70', duration: '20:33', channel: 'Dave Gray', language: 'English' },
+      { label: '4. TypeScript Utility Types (Partial/Pick/Omit/ReturnType)', url: 'https://www.youtube.com/watch?v=YN4RoihmVKM', duration: '25:11', channel: 'Dave Gray', language: 'English' },
+      { label: '5. Mastering Async Code with TypeScript & JS', url: 'https://www.youtube.com/watch?v=VcOMq3LQtBU', duration: '38:48', channel: 'Jack Herrington', language: 'English' },
+      { label: '6. TypeScript #14: ES Modules', url: 'https://www.youtube.com/watch?v=EpOPR03z4Vw', duration: '6:37', channel: 'Net Ninja', language: 'English' },
+      { label: '7. Learn Spread Operator in Tamil (Array/Object)', url: 'https://www.youtube.com/watch?v=ufOgldNVW0Q', duration: '21:28', channel: 'CyberDude Networks Pvt. Ltd.', language: 'Tamil' },
+      { label: '8. Mocking & Unit Testing in TypeScript with Jest', url: 'https://www.youtube.com/watch?v=t8sKU918DDk', duration: '42:13', channel: 'SingleStore', language: 'English' }
     ],
     chapters: [
       { time: '4:52', seconds: 292, label: 'Narrowing: typeof guard' },
@@ -268,7 +271,7 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
       { time: '25:59', seconds: 1559, label: 'Type Predicate' },
       { time: '35:33', seconds: 2133, label: 'Discriminated Unions' }
     ],
-    whySelected: 'Targets exact Unit 1 TS syllabus items missing from JVL code without assigning a second 8-hour TypeScript course.'
+    whySelected: 'Every TypeScript supplement now comes from verified, well-established educators (Dave Gray, Jack Herrington, Net Ninja, tapaScript, CyberDude, SingleStore) targeting exact syllabus items.'
   },
 
   // UNIT 2

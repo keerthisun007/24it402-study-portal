@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   CalendarDays,
   Compass,
+  Download,
   FileText,
+  Flame,
   FlaskConical,
   GitCompare,
   ListChecks,
   Menu,
+  Upload,
   X
 } from 'lucide-react';
 import { SYLLABUS_ITEMS } from '../data/syllabus';
@@ -26,7 +29,7 @@ const NAV_ITEMS = [
 ];
 
 const ROUTE_CONTEXT: Record<string, string> = {
-  '/': '24IT402 · Watch by Unit',
+  '/': '24IT402 · Regular Study Tracker & Videos',
   '/roadmap': '24IT402 · Unit Video Playlists',
   '/checklist': '24IT402 · Full Syllabus Table',
   '/plan': '24IT402 · 6-Week Daily Schedule',
@@ -37,8 +40,33 @@ const ROUTE_CONTEXT: Record<string, string> = {
 
 export function Layout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [backupMsg, setBackupMsg] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { pathname } = useLocation();
-  const { stats, resetAll } = useProgress();
+  const { state, stats, exportProgressJson, importProgressJson, resetAll } = useProgress();
+
+  const handleExport = () => {
+    const json = exportProgressJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `24it402-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupMsg('Saved backup JSON');
+    window.setTimeout(() => setBackupMsg(null), 2500);
+  };
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const ok = importProgressJson(text);
+    setBackupMsg(ok ? 'Progress restored!' : 'Invalid backup file');
+    e.target.value = '';
+    window.setTimeout(() => setBackupMsg(null), 2500);
+  };
 
   return (
     <div className="app-shell">
@@ -63,7 +91,7 @@ export function Layout() {
             )}
           </div>
           <div className="brand-title">Web Dev Frameworks</div>
-          <div className="brand-sub">Click a unit, watch YT, code the lab.</div>
+          <div className="brand-sub">Watch YT, track daily, master labs.</div>
         </div>
 
         <nav className="nav-list">
@@ -86,9 +114,24 @@ export function Layout() {
         </nav>
 
         <div className="rail-progress">
-          <div className="rail-progress-title" style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span>Your Progress</span>
-            <span className="mono" style={{ color: 'var(--accent-cobalt)' }}>{stats.overallPercent}%</span>
+          <div className="rail-progress-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span>Regular Process</span>
+            <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--accent-cobalt)' }}>
+              <Flame size={13} /> {stats.currentStreak}d streak · {stats.overallPercent}%
+            </span>
+          </div>
+
+          <div className="progress-row">
+            <div className="progress-meta">
+              <span>Today&apos;s goal</span>
+              <span className="mono">{stats.todayMinutes}/{state.dailyGoalMinutes}m</span>
+            </div>
+            <div className="progress-track">
+              <div
+                className="progress-fill pine"
+                style={{ width: `${Math.min(100, (stats.todayMinutes / state.dailyGoalMinutes) * 100)}%` }}
+              />
+            </div>
           </div>
 
           <div className="progress-row">
@@ -106,9 +149,9 @@ export function Layout() {
 
           <div className="progress-row">
             <div className="progress-meta">
-              <span>Labs &amp; plan</span>
+              <span>Mastered · Labs/Plan</span>
               <span className="mono">
-                {stats.exercisesCount + stats.planCount}/{stats.totalExercises + stats.totalPlan}
+                {stats.masteredCount}/{stats.totalSyllabus} · {stats.exercisesCount + stats.planCount}/{stats.totalExercises + stats.totalPlan}
               </span>
             </div>
             <div className="progress-track">
@@ -121,13 +164,50 @@ export function Layout() {
             </div>
           </div>
 
-          {stats.overallPercent > 0 && (
+          <div style={{ display: 'flex', gap: '6px', marginTop: '10px' }}>
             <button
               type="button"
               className="btn btn-sm"
-              style={{ width: '100%', marginTop: '10px' }}
+              style={{ flex: 1, fontSize: '11.5px', padding: '4px 6px' }}
+              onClick={handleExport}
+              title="Download progress JSON backup"
+            >
+              <Download size={12} />
+              <span>Export</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ flex: 1, fontSize: '11.5px', padding: '4px 6px' }}
+              onClick={() => fileInputRef.current?.click()}
+              title="Restore progress from JSON backup"
+            >
+              <Upload size={12} />
+              <span>Import</span>
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImportFile}
+              style={{ display: 'none' }}
+              aria-label="Import progress JSON"
+            />
+          </div>
+
+          {backupMsg && (
+            <div className="mono" style={{ fontSize: '11px', marginTop: '6px', fontWeight: 700, textAlign: 'center' }}>
+              {backupMsg}
+            </div>
+          )}
+
+          {(stats.overallPercent > 0 || stats.totalMinutes > 0 || stats.masteredCount > 0 || stats.reviewCount > 0) && (
+            <button
+              type="button"
+              className="btn btn-sm"
+              style={{ width: '100%', marginTop: '8px' }}
               onClick={() => {
-                if (window.confirm('Clear all saved checkmarks?')) resetAll();
+                if (window.confirm('Clear all saved checkmarks, streaks, and study logs?')) resetAll();
               }}
             >
               Reset Progress
