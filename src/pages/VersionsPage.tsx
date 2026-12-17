@@ -93,8 +93,15 @@ export function VersionsPage() {
         </div>
         <p style={{ fontSize: '13.5px', color: 'var(--ink-secondary)' }}>
           Keep all components functional hooks; only <code className="mono">ErrorBoundary</code> requires a class with{' '}
-          <code className="mono">getDerivedStateFromError</code> (<code className="mono">EVdh8DCLnA0 @ 1:11:51</code> &rarr;{' '}
-          <code className="mono">hyedI-Q5aLs</code>):
+          <code className="mono">getDerivedStateFromError</code> (watch{' '}
+          <a href="https://www.youtube.com/watch?v=EVdh8DCLnA0&t=4311s" target="_blank" rel="noreferrer">
+            JVL Class Component (@ 1:11:51)
+          </a>{' '}
+          &rarr;{' '}
+          <a href="https://www.youtube.com/watch?v=hyedI-Q5aLs" target="_blank" rel="noreferrer">
+            Tekcasts Error Boundary
+          </a>
+          ):
         </p>
         <CodeBlock filename="ErrorBoundary.jsx" code={CLASS_ERROR_BOUNDARY_CODE} />
       </section>

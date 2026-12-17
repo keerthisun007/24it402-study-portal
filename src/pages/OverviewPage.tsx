@@ -64,6 +64,7 @@ export function OverviewPage() {
   const [mainMode, setMainMode] = useState<'plan' | 'units'>(() => (hasExplicitUnit ? 'units' : 'plan'));
   const [selectedWeek, setSelectedWeek] = useState<number>(() => stats.nextPlanDay?.week ?? 1);
   const [showInlineCode, setShowInlineCode] = useState(false);
+  const [showHabitDrawer, setShowHabitDrawer] = useState(false);
 
   const [langFilter, setLangFilter] = useState<'All' | 'Tamil' | 'English'>('All');
   const [onlyReview, setOnlyReview] = useState(false);
@@ -119,157 +120,131 @@ export function OverviewPage() {
     setOpenTipId(null);
   };
 
-  const todayPct = Math.min(100, Math.round((stats.todayMinutes / state.dailyGoalMinutes) * 100));
-
   return (
-    <div className="stack-lg">
-      {/* 1. Ultra-Clear How This Works Header */}
-      <header className="view-header" style={{ marginBottom: '0px' }}>
-        <div style={{ flex: '1 1 360px' }}>
-          <span className="brand-code">24IT402 · Beginner-Friendly Course Guide</span>
-          <h1 className="view-title">How to Study &amp; Track Progress</h1>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
-            <span className="badge badge-mixed">1. Click any Yellow Watch Button</span>
-            <span className="badge badge-english">2. Practice the Coding Step</span>
-            <span className="badge badge-tamil">3. Check Done to Build Streak</span>
+    <div className="stack-md">
+      {/* 1. Compact Header + Inline 1-Row Progress Bar */}
+      <header className="view-header" style={{ padding: '14px 18px', marginBottom: '0px', gap: '12px' }}>
+        <div style={{ flex: '1 1 320px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span className="brand-code" style={{ marginBottom: 0 }}>24IT402</span>
+            <h1 className="view-title" style={{ fontSize: '22px' }}>Daily Study &amp; Video Map</h1>
           </div>
+          <p className="view-lead" style={{ marginTop: '4px', fontSize: '13.5px' }}>
+            Click a yellow <strong>Watch</strong> button &rarr; code the step &rarr; click <strong>Mark Done</strong>. Everything saves automatically.
+          </p>
         </div>
-        <Link to="/labs" className="btn">
-          <Code2 size={15} />
-          <span>Open Live Labs</span>
-        </Link>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <Link to="/labs" className="btn btn-sm">
+            <Code2 size={14} />
+            <span>Practice Labs</span>
+          </Link>
+          <Link to="/checklist" className="btn btn-sm">
+            <span>All {SYLLABUS_ITEMS.length} Topics</span>
+            <ArrowUpRight size={13} />
+          </Link>
+        </div>
       </header>
 
-      {/* 2. Single Clean Progress Tracker Strip */}
-      <section className="panel stack-md" aria-labelledby="tracker-strip-heading" style={{ padding: '16px 18px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-          <h2 id="tracker-strip-heading" style={{ fontSize: '16px' }}>My Daily Streak &amp; Progress</h2>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-secondary)' }}>Daily Goal:</span>
-            <div className="pill-group" style={{ padding: '2px', gap: '4px' }}>
-              {[60, 90, 120].map(mins => (
-                <button
-                  key={mins}
-                  type="button"
-                  className={`pill-btn ${state.dailyGoalMinutes === mins ? 'active' : ''}`}
-                  style={{ padding: '3px 8px', fontSize: '11.5px' }}
-                  onClick={() => setDailyGoalMinutes(mins)}
-                >
-                  {mins}m
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid-4">
-          <div className="tracker-tile">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-tertiary)' }}>Streak</span>
-              <Flame size={15} />
-            </div>
-            <div className="mono" style={{ fontSize: '20px', fontWeight: 700 }}>
-              {stats.currentStreak} day{stats.currentStreak === 1 ? '' : 's'}
-            </div>
-            <div style={{ fontSize: '11.5px', color: 'var(--ink-secondary)' }}>
-              {stats.activeDaysCount} day{stats.activeDaysCount === 1 ? '' : 's'} studied total
-            </div>
-          </div>
-
-          <div className="tracker-tile" style={{ background: todayPct >= 100 ? 'rgba(158, 240, 200, 0.35)' : undefined }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-tertiary)' }}>Today</span>
-              <Clock size={15} />
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-              <span className="mono" style={{ fontSize: '19px', fontWeight: 700 }}>
-                {stats.todayMinutes}/{state.dailyGoalMinutes}m
-              </span>
-              <button
-                type="button"
-                className="btn btn-sm btn-primary"
-                style={{ minHeight: 26, padding: '2px 8px', fontSize: '11px' }}
-                onClick={() => logStudyMinutes(15)}
-                title="Add 15 minutes studied today"
-              >
-                <Plus size={11} />
-                <span>15m</span>
-              </button>
-            </div>
-            <div className="progress-track" style={{ height: 8 }}>
-              <div className="progress-fill pine" style={{ width: `${todayPct}%` }} />
-            </div>
-          </div>
-
-          <div className="tracker-tile" style={{ background: 'rgba(158, 240, 200, 0.25)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-tertiary)' }}>Plan &amp; Topics</span>
-              <Award size={15} />
-            </div>
-            <div className="mono" style={{ fontSize: '19px', fontWeight: 700 }}>
-              {stats.planCount}/{stats.totalPlan} days
-            </div>
-            <div style={{ fontSize: '11.5px', color: 'var(--ink-secondary)' }}>
-              {stats.theoryCount}/{stats.totalSyllabus} topics · {stats.exercisesCount}/{stats.totalExercises} labs
-            </div>
-          </div>
-
-          <div className="tracker-tile" style={{ background: stats.reviewCount > 0 ? 'rgba(255, 204, 168, 0.45)' : undefined }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-tertiary)' }}>Flagged to Revise</span>
-              <RotateCcw size={14} />
-            </div>
-            <div className="mono" style={{ fontSize: '20px', fontWeight: 700 }}>
-              {stats.reviewCount} topic{stats.reviewCount === 1 ? '' : 's'}
-            </div>
+      {/* 2. Compact Always-Visible Tracker Bar + Expandable 14-Day Calendar */}
+      <section className="panel stack-sm" aria-labelledby="tracker-strip-heading" style={{ padding: '12px 16px' }}>
+        <h2 id="tracker-strip-heading" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)' }}>
+          My Daily Streak &amp; Progress
+        </h2>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+            <span className="badge badge-mixed mono" style={{ padding: '4px 9px' }}>
+              <Flame size={12} /> {stats.currentStreak} day streak
+            </span>
+            <span className="badge badge-tamil mono" style={{ padding: '4px 9px' }}>
+              <Clock size={12} /> {stats.todayMinutes}/{state.dailyGoalMinutes}m today
+            </span>
             <button
               type="button"
-              className="btn btn-sm"
-              style={{ width: '100%', minHeight: 26, fontSize: '11.5px', padding: '2px 8px' }}
-              onClick={() => {
-                setMainMode('units');
-                setOnlyReview(true);
-              }}
+              className="btn btn-sm btn-primary"
+              style={{ minHeight: 26, padding: '2px 9px', fontSize: '12px' }}
+              onClick={() => logStudyMinutes(15)}
+              title="Add 15 minutes studied today"
             >
-              Show Revision List
+              <Plus size={12} />
+              <span>15m Studied</span>
             </button>
+            <span className="badge badge-english mono" style={{ padding: '4px 9px' }}>
+              <Award size={12} /> {stats.planCount}/{stats.totalPlan} days · {stats.theoryCount}/{stats.totalSyllabus} topics
+            </span>
+            {stats.reviewCount > 0 && (
+              <button
+                type="button"
+                className="badge badge-gap mono"
+                style={{ padding: '4px 9px', cursor: 'pointer' }}
+                onClick={() => {
+                  setMainMode('units');
+                  setOnlyReview(true);
+                }}
+              >
+                <RotateCcw size={11} /> Revise ({stats.reviewCount})
+              </button>
+            )}
           </div>
+
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setShowHabitDrawer(v => !v)}
+            aria-expanded={showHabitDrawer}
+          >
+            <span>{showHabitDrawer ? 'Hide 14-Day Log' : '14-Day Log & Goal'}</span>
+            {showHabitDrawer ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </button>
         </div>
 
-        {/* 14-Day Habit Log */}
-        <div className="stack-sm">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700 }}>Last 14 Days Consistency</span>
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '11px', fontWeight: 600 }}>
-              <span><span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--surface-paper)', border: '1.5px solid #111111', marginRight: 3 }} />Idle</span>
-              <span><span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--nb-sky)', border: '1.5px solid #111111', marginRight: 3 }} />Studied</span>
-              <span><span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--nb-mint)', border: '1.5px solid #111111', marginRight: 3 }} />Goal Met</span>
+        {showHabitDrawer && (
+          <div className="stack-sm" style={{ paddingTop: '10px', borderTop: '2px solid #111111' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+              <span style={{ fontSize: '12px', fontWeight: 700 }}>
+                Last 14 Days ({stats.activeDaysCount} active · {stats.exercisesCount}/{stats.totalExercises} labs coded)
+              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700 }}>Daily Goal:</span>
+                <div className="pill-group" style={{ padding: '2px', gap: '4px' }}>
+                  {[60, 90, 120].map(mins => (
+                    <button
+                      key={mins}
+                      type="button"
+                      className={`pill-btn ${state.dailyGoalMinutes === mins ? 'active' : ''}`}
+                      style={{ padding: '3px 8px', fontSize: '11.5px' }}
+                      onClick={() => setDailyGoalMinutes(mins)}
+                    >
+                      {mins}m
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="habit-strip" aria-label="14-day study consistency tracker">
+              {stats.recent14Days.map(d => {
+                const hitGoal = d.minutes >= state.dailyGoalMinutes;
+                const isActive = d.minutes > 0 || d.actions > 0;
+                const cls = [
+                  'habit-cell',
+                  hitGoal ? 'is-goal' : isActive ? 'is-active' : '',
+                  d.isToday ? 'is-today' : ''
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return (
+                  <div
+                    key={d.dateKey}
+                    className={cls}
+                    title={`${d.dateKey}: ${d.minutes}m studied, ${d.actions} checks`}
+                  >
+                    <div>{d.shortDay}</div>
+                    <div>{d.dayNum}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-          <div className="habit-strip" aria-label="14-day study consistency tracker">
-            {stats.recent14Days.map(d => {
-              const hitGoal = d.minutes >= state.dailyGoalMinutes;
-              const isActive = d.minutes > 0 || d.actions > 0;
-              const cls = [
-                'habit-cell',
-                hitGoal ? 'is-goal' : isActive ? 'is-active' : '',
-                d.isToday ? 'is-today' : ''
-              ]
-                .filter(Boolean)
-                .join(' ');
-              return (
-                <div
-                  key={d.dateKey}
-                  className={cls}
-                  title={`${d.dateKey}: ${d.minutes}m studied, ${d.actions} checks`}
-                >
-                  <div>{d.shortDay}</div>
-                  <div>{d.dayNum}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        )}
       </section>
 
       {/* 3. Clear 2-Tab Study Mode Switcher */}
@@ -298,10 +273,17 @@ export function OverviewPage() {
           </button>
         </div>
 
-        <Link to="/checklist" className="btn btn-sm">
-          <span>All {SYLLABUS_ITEMS.length} Topics Table</span>
-          <ArrowUpRight size={13} />
-        </Link>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => {
+            setMainMode('units');
+            setOnlyReview(true);
+          }}
+        >
+          <RotateCcw size={13} />
+          <span>Show Revision List ({stats.reviewCount})</span>
+        </button>
       </div>
 
       {/* MODE A: DAY-BY-DAY GUIDED LESSON + 6-WEEK PLAN */}

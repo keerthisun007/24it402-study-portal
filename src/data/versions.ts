@@ -92,7 +92,7 @@ export const VERSION_MIGRATIONS: VersionMigrationItem[] = [
         examNote: 'Replaces switch boilerplate using Immer + bundles thunk by default. In redux@5, `createStore` is aliased as `legacy_createStore` solely to encourage RTK.'
       }
     ],
-    watchOut: 'If you watch JVL code (XUSGOAZh7rg), remember it teaches RTK `configureStore`/`createSlice`; watch Tekcasts Sessions 23–29 first for exam theory and manual reducers.'
+    watchOut: 'If you watch the JVL Redux course, note it teaches RTK `configureStore`/`createSlice`; watch Tekcasts Sessions 23–29 first for exam theory and manual reducers.'
   },
   {
     id: 'vm-testing',
@@ -123,7 +123,7 @@ export const VERSION_MIGRATIONS: VersionMigrationItem[] = [
   {
     id: 'vm-rxjs',
     area: 'RxJS Standalone vs. Angular Context',
-    verifiedInCourses: 'Code நண்பன் (IaNGI_3JFP8 inside Angular) · Monsterlessons Academy (yJdh1_FbtjU standalone rxjs)',
+    verifiedInCourses: 'Code நண்பன் (inside Angular context) · Monsterlessons Academy (standalone rxjs)',
     comparisons: [
       {
         versionLabel: 'Inside Angular Tutorials',
@@ -158,7 +158,7 @@ export const EXTRA_PREREQS: { title: string; role: string; skipNote: string }[] 
   },
   {
     title: 'TS Decorators, Closures & Deep Backend Patterns',
-    role: 'Taught late inside JVL TS (1:45:51, 2:59:33) and OneStop4All QA series.',
+    role: 'Taught late inside JVL TypeScript and full-stack TypeScript series.',
     skipNote: 'Not in Unit 1 TypeScript syllabus; prioritize interfaces, generics, narrowing, keyof/typeof, utility types, spread, modules, and async.'
   },
   {

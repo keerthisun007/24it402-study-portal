@@ -115,7 +115,7 @@ describe('24IT402 Portal Navigation & Live Sandboxes', () => {
   test('renders unified Daily Study Home, switches to Units & navigates to Labs cleanly', () => {
     window.location.hash = '#/';
     render(<App />);
-    expect(screen.getByText(/How to Study & Track Progress/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Daily Study & Video Map/i })).toBeInTheDocument();
     expect(screen.getByText(/START HERE TODAY/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Browse Topics by Unit/i }));
@@ -130,10 +130,9 @@ describe('24IT402 Portal Navigation & Live Sandboxes', () => {
     render(<App />);
 
     // Log 15 minutes from quick logger button -> increments streak & today's minutes
-    const logBtns = screen.getAllByRole('button', { name: /15m/i });
-    fireEvent.click(logBtns[0]);
-    expect(screen.getAllByText(/15\/90m/i).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText(/^1 day$/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /15m Studied/i }));
+    expect(screen.getByText(/15\/90m today/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 day streak/i)).toBeInTheDocument();
 
     // Mark Today's lesson complete -> advances to Days 3-4
     fireEvent.click(screen.getByRole('button', { name: /Mark Days 1–2 Done/i }));
@@ -143,9 +142,9 @@ describe('24IT402 Portal Navigation & Live Sandboxes', () => {
     fireEvent.click(screen.getByRole('button', { name: /Browse Topics by Unit/i }));
     const reviseButtons = screen.getAllByRole('button', { name: /^Revise$/i });
     fireEvent.click(reviseButtons[0]);
-    expect(screen.getByText(/1 topic$/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Revise List \(1\)/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Show Revision List/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Show Revision List \(1\)/i }));
     expect(screen.getByText(/Topics You Flagged "Revise" \(1\)/i)).toBeInTheDocument();
   });
 
