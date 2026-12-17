@@ -42,7 +42,7 @@ export function StudyTimer() {
         gap: '6px',
         padding: '4px 8px',
         background: 'var(--surface-paper)',
-        border: '2px solid #111111',
+        border: '1px solid var(--border-standard)',
         borderRadius: 'var(--radius-sm)',
         boxShadow: 'var(--shadow-sm)'
       }}
@@ -82,7 +82,13 @@ export function StudyTimer() {
           minHeight: 28,
           padding: '2px 8px',
           fontSize: '11.5px',
-          background: goalMet ? 'var(--nb-mint)' : 'var(--surface-recessed)'
+          ...(goalMet
+            ? {
+                background: 'var(--status-pine-soft)',
+                borderColor: 'var(--status-pine-border)',
+                color: 'var(--status-pine)'
+              }
+            : { background: 'var(--surface-recessed)' })
         }}
         onClick={() => logStudyMinutes(15)}
         title="Add 15 minutes to today's study time"

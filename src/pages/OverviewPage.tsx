@@ -130,7 +130,7 @@ export function OverviewPage() {
             <h1 className="view-title" style={{ fontSize: '22px' }}>Daily Study &amp; Video Map</h1>
           </div>
           <p className="view-lead" style={{ marginTop: '4px', fontSize: '13.5px' }}>
-            Click a yellow <strong>Watch</strong> button &rarr; code the step &rarr; click <strong>Mark Done</strong>. Everything saves automatically.
+            Click a blue <strong>Watch</strong> button &rarr; code the step &rarr; click <strong>Mark Done</strong>. Everything saves automatically.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -198,7 +198,7 @@ export function OverviewPage() {
         </div>
 
         {showHabitDrawer && (
-          <div className="stack-sm" style={{ paddingTop: '10px', borderTop: '2px solid #111111' }}>
+          <div className="stack-sm" style={{ paddingTop: '10px', borderTop: '1px solid var(--border-subtle)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <span style={{ fontSize: '12px', fontWeight: 700 }}>
                 Last 14 Days ({stats.activeDaysCount} active · {stats.exercisesCount}/{stats.totalExercises} labs coded)
@@ -294,7 +294,10 @@ export function OverviewPage() {
             <section
               className="panel-lift stack-md"
               aria-labelledby="todays-lesson-heading"
-              style={{ background: '#fffbe6' }}
+              style={{
+                borderColor: 'var(--accent-cobalt-border)',
+                borderLeft: '4px solid var(--accent-primary)'
+              }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
                 <div>
@@ -306,8 +309,13 @@ export function OverviewPage() {
                 </div>
                 <button
                   type="button"
-                  className="btn btn-primary"
-                  style={{ background: 'var(--nb-mint)', color: '#111111' }}
+                  className="btn"
+                  style={{
+                    background: 'var(--status-pine)',
+                    borderColor: 'var(--status-pine)',
+                    color: '#ffffff',
+                    fontWeight: 600
+                  }}
                   onClick={() => {
                     toggleItem('planDone', stats.nextPlanDay!.id);
                     setShowInlineCode(false);
@@ -335,7 +343,7 @@ export function OverviewPage() {
                     >
                       <Play size={12} />
                       <span>{idx + 1}. {wl.label}</span>
-                      <span className="mono" style={{ fontSize: '11px', paddingLeft: '5px', borderLeft: '1.5px solid #111111' }}>
+                      <span className="mono" style={{ fontSize: '11px', paddingLeft: '5px', borderLeft: '1px solid rgba(255, 255, 255, 0.35)' }}>
                         {wl.language === 'Tamil' ? 'TA' : 'EN'} · {wl.duration}
                       </span>
                     </a>
@@ -365,8 +373,17 @@ export function OverviewPage() {
                       </button>
                       <button
                         type="button"
-                        className={`btn btn-sm ${state.exercisesDone.includes(nextExercise.id) ? 'btn-primary' : ''}`}
-                        style={state.exercisesDone.includes(nextExercise.id) ? { background: 'var(--nb-mint)' } : undefined}
+                        className="btn btn-sm"
+                        style={
+                          state.exercisesDone.includes(nextExercise.id)
+                            ? {
+                                background: 'var(--status-pine-soft)',
+                                borderColor: 'var(--status-pine-border)',
+                                color: 'var(--status-pine)',
+                                fontWeight: 600
+                              }
+                            : undefined
+                        }
                         onClick={() => toggleItem('exercisesDone', nextExercise.id)}
                       >
                         <Check size={13} />
@@ -420,7 +437,7 @@ export function OverviewPage() {
               </div>
             </div>
 
-            <div style={{ fontWeight: 700, fontSize: '14.5px', color: 'var(--accent-cobalt)', borderBottom: '2px solid #111111', paddingBottom: '6px' }}>
+            <div style={{ fontWeight: 600, fontSize: '14.5px', color: 'var(--accent-cobalt)', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '6px' }}>
               {WEEK_TITLES[selectedWeek]}
             </div>
 
@@ -437,11 +454,11 @@ export function OverviewPage() {
                       gap: '12px',
                       padding: '12px',
                       borderRadius: 'var(--radius-sm)',
-                      border: '2px solid #111111',
+                      border: isUpNext ? '1px solid var(--accent-cobalt-border)' : '1px solid var(--border-subtle)',
                       background: done
-                        ? 'rgba(158, 240, 200, 0.35)'
+                        ? 'var(--status-pine-soft)'
                         : isUpNext
-                          ? '#fffbe6'
+                          ? 'var(--accent-cobalt-soft)'
                           : 'var(--surface-canvas)'
                     }}
                   >
@@ -453,7 +470,13 @@ export function OverviewPage() {
                         minHeight: 32,
                         padding: 0,
                         marginTop: '2px',
-                        ...(done ? { background: 'var(--nb-mint)', color: '#111111' } : {})
+                        ...(done
+                          ? {
+                              background: 'var(--status-pine)',
+                              borderColor: 'var(--status-pine)',
+                              color: '#ffffff'
+                            }
+                          : {})
                       }}
                       onClick={() => toggleItem('planDone', day.id)}
                       aria-pressed={done}
@@ -481,7 +504,7 @@ export function OverviewPage() {
                           >
                             <Play size={11} />
                             <span>{wl.label}</span>
-                            <span className="mono" style={{ fontSize: '10.5px', paddingLeft: '5px', borderLeft: '1.5px solid #111111' }}>
+                            <span className="mono" style={{ fontSize: '10.5px', paddingLeft: '5px', borderLeft: '1px solid rgba(255, 255, 255, 0.35)' }}>
                               {wl.language === 'Tamil' ? 'TA' : 'EN'} · {wl.duration}
                             </span>
                           </a>
@@ -540,7 +563,7 @@ export function OverviewPage() {
                       padding: '9px 12px',
                       borderRadius: 'var(--radius-sm)',
                       background: 'var(--surface-canvas)',
-                      border: '2px solid #111111'
+                      border: '1px solid var(--border-subtle)'
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 260px' }}>
@@ -549,14 +572,13 @@ export function OverviewPage() {
                         style={{
                           width: 24,
                           height: 24,
-                          borderRadius: '5px',
-                          border: '1.5px solid #111111',
-                          background: 'var(--nb-yellow)',
-                          color: '#111111',
+                          borderRadius: '999px',
+                          background: 'var(--accent-primary)',
+                          color: '#ffffff',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontWeight: 700,
+                          fontWeight: 600,
                           fontSize: '12px',
                           flexShrink: 0
                         }}
@@ -614,8 +636,17 @@ export function OverviewPage() {
               </div>
               <button
                 type="button"
-                className={`btn btn-sm ${onlyReview ? 'btn-primary' : ''}`}
-                style={onlyReview ? { background: 'var(--nb-peach)' } : undefined}
+                className="btn btn-sm"
+                style={
+                  onlyReview
+                    ? {
+                        background: 'var(--status-ochre-soft)',
+                        borderColor: 'var(--status-ochre-border)',
+                        color: 'var(--status-ochre)',
+                        fontWeight: 600
+                      }
+                    : undefined
+                }
                 onClick={() => setOnlyReview(v => !v)}
               >
                 <RotateCcw size={13} />
@@ -702,7 +733,7 @@ export function OverviewPage() {
           <div className="stack-md">
             {sections.map(sec => (
               <div key={sec.name} className="panel stack-sm" style={{ padding: '16px 18px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #111111', paddingBottom: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '8px' }}>
                   <h3 style={{ fontSize: '15px', color: 'var(--accent-cobalt)' }}>{sec.name}</h3>
                   <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
                     {sec.items.length} topic{sec.items.length === 1 ? '' : 's'}
@@ -721,11 +752,15 @@ export function OverviewPage() {
                           padding: '10px 12px',
                           borderRadius: 'var(--radius-sm)',
                           background: isRevise
-                            ? 'rgba(255, 204, 168, 0.35)'
+                            ? 'var(--status-ochre-soft)'
                             : isDone
-                              ? 'rgba(158, 240, 200, 0.35)'
+                              ? 'var(--status-pine-soft)'
                               : 'var(--surface-canvas)',
-                          border: '2px solid #111111'
+                          border: isRevise
+                            ? '1px solid var(--status-ochre-border)'
+                            : isDone
+                              ? '1px solid var(--status-pine-border)'
+                              : '1px solid var(--border-subtle)'
                         }}
                       >
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
@@ -737,7 +772,13 @@ export function OverviewPage() {
                                 minHeight: 28,
                                 padding: '3px 9px',
                                 fontSize: '12px',
-                                ...(isDone ? { background: 'var(--nb-mint)', color: '#111111' } : {})
+                                ...(isDone
+                                  ? {
+                                      background: 'var(--status-pine)',
+                                      borderColor: 'var(--status-pine)',
+                                      color: '#ffffff'
+                                    }
+                                  : {})
                               }}
                               onClick={() => toggleItem('theoryDone', item.id)}
                               aria-pressed={isDone}
@@ -753,7 +794,14 @@ export function OverviewPage() {
                                 minHeight: 28,
                                 padding: '3px 8px',
                                 fontSize: '11.5px',
-                                ...(isRevise ? { background: 'var(--nb-peach)', color: '#111111' } : {})
+                                ...(isRevise
+                                  ? {
+                                      background: 'var(--status-ochre-soft)',
+                                      borderColor: 'var(--status-ochre-border)',
+                                      color: 'var(--status-ochre)',
+                                      fontWeight: 600
+                                    }
+                                  : {})
                               }}
                               onClick={() => toggleReviewFlag(item.id)}
                               aria-pressed={isRevise}
@@ -779,7 +827,7 @@ export function OverviewPage() {
                               <button
                                 type="button"
                                 className="badge badge-gap"
-                                style={{ border: '2px solid #111111', cursor: 'pointer' }}
+                                style={{ border: '1px solid var(--status-ochre-border)', cursor: 'pointer' }}
                                 onClick={() => setOpenTipId(tipOpen ? null : item.id)}
                                 title="Show exam tip"
                               >
@@ -818,7 +866,7 @@ export function OverviewPage() {
                         </div>
 
                         {tipOpen && item.gapNote && (
-                          <div style={{ marginTop: '8px', fontSize: '12.5px', color: '#111111', background: 'var(--nb-peach)', padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '2px solid #111111' }}>
+                          <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--status-ochre)', background: 'var(--status-ochre-soft)', padding: '6px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--status-ochre-border)' }}>
                             {item.gapNote}
                           </div>
                         )}

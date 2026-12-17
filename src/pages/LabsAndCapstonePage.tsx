@@ -99,8 +99,17 @@ export function LabsAndCapstonePage() {
                     </button>
                     <button
                       type="button"
-                      className={`btn btn-sm ${done ? 'btn-primary' : ''}`}
-                      style={done ? { background: 'var(--nb-mint)', borderColor: '#111111', color: '#111111' } : undefined}
+                      className="btn btn-sm"
+                      style={
+                        done
+                          ? {
+                              background: 'var(--status-pine-soft)',
+                              borderColor: 'var(--status-pine-border)',
+                              color: 'var(--status-pine)',
+                              fontWeight: 600
+                            }
+                          : undefined
+                      }
                       onClick={() => toggleItem('exercisesDone', ex.id)}
                       aria-pressed={done}
                     >
@@ -111,7 +120,7 @@ export function LabsAndCapstonePage() {
                 </div>
 
                 {isOpen && (
-                  <div className="stack-sm" style={{ marginTop: '8px', paddingTop: '10px', borderTop: '2px solid #111111' }}>
+                  <div className="stack-sm" style={{ marginTop: '8px', paddingTop: '10px', borderTop: '1px solid var(--border-subtle)' }}>
                     <p style={{ fontSize: '13.5px', color: 'var(--ink-secondary)' }}>{ex.objective}</p>
                     <div className="panel-recessed" style={{ padding: '10px 14px' }}>
                       <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px', color: 'var(--ink-secondary)' }}>

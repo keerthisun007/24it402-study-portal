@@ -68,9 +68,9 @@ export function StudyPlanPage() {
           const doneCount = days.filter(d => state.planDone.includes(d.id)).length;
           return (
             <section key={weekNum} className="panel stack-md">
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '2px solid #111111', paddingBottom: '10px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '10px' }}>
                 <h2 style={{ fontSize: '17px' }}>{WEEK_TITLES[weekNum]}</h2>
-                <span className="mono" style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)', fontWeight: 700 }}>
+                <span className="mono" style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)', fontWeight: 600 }}>
                   {doneCount}/{days.length} complete
                 </span>
               </div>
@@ -88,24 +88,29 @@ export function StudyPlanPage() {
                         gap: '12px',
                         padding: '14px',
                         borderRadius: 'var(--radius-md)',
-                        border: '2px solid #111111',
-                        boxShadow: isUpNext ? 'var(--shadow-sm)' : undefined,
+                        border: isUpNext ? '1px solid var(--accent-cobalt-border)' : '1px solid var(--border-subtle)',
                         background: done
-                          ? 'rgba(158, 240, 200, 0.35)'
+                          ? 'var(--status-pine-soft)'
                           : isUpNext
-                            ? '#fffbe6'
+                            ? 'var(--accent-cobalt-soft)'
                             : 'var(--surface-canvas)'
                       }}
                     >
                       <button
                         type="button"
-                        className={`btn btn-sm ${done ? 'btn-primary' : ''}`}
+                        className="btn btn-sm"
                         style={{
                           width: 34,
                           minHeight: 34,
                           padding: 0,
                           marginTop: '2px',
-                          ...(done ? { background: 'var(--nb-mint)', color: '#111111' } : {})
+                          ...(done
+                            ? {
+                                background: 'var(--status-pine)',
+                                borderColor: 'var(--status-pine)',
+                                color: '#ffffff'
+                              }
+                            : {})
                         }}
                         onClick={() => toggleItem('planDone', day.id)}
                         aria-pressed={done}
@@ -145,7 +150,7 @@ export function StudyPlanPage() {
                                 style={{
                                   fontSize: '10.5px',
                                   paddingLeft: '5px',
-                                  borderLeft: '1.5px solid #111111'
+                                  borderLeft: '1px solid rgba(255, 255, 255, 0.35)'
                                 }}
                               >
                                 {wl.language === 'Tamil' ? 'TA' : 'EN'} · {wl.duration}
@@ -166,7 +171,7 @@ export function StudyPlanPage() {
                             background: 'var(--surface-paper)',
                             padding: '8px 12px',
                             borderRadius: 'var(--radius-sm)',
-                            border: '2px solid #111111'
+                            border: '1px solid var(--border-subtle)'
                           }}
                         >
                           <div>

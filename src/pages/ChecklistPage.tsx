@@ -96,8 +96,17 @@ export function ChecklistPage() {
 
         <button
           type="button"
-          className={`btn btn-sm ${onlyReview ? 'btn-primary' : ''}`}
-          style={onlyReview ? { background: 'var(--nb-peach)' } : undefined}
+          className="btn btn-sm"
+          style={
+            onlyReview
+              ? {
+                  background: 'var(--status-ochre-soft)',
+                  borderColor: 'var(--status-ochre-border)',
+                  color: 'var(--status-ochre)',
+                  fontWeight: 600
+                }
+              : undefined
+          }
           onClick={() => setOnlyReview(v => !v)}
           aria-pressed={onlyReview}
         >
@@ -157,11 +166,17 @@ export function ChecklistPage() {
                   <td>
                     <button
                       type="button"
-                      className={`btn btn-sm ${theoryOk ? 'btn-primary' : ''}`}
+                      className="btn btn-sm"
                       style={{
                         width: 32,
                         padding: 0,
-                        ...(theoryOk ? { background: 'var(--nb-mint)', borderColor: '#111111', color: '#111111' } : {})
+                        ...(theoryOk
+                          ? {
+                              background: 'var(--status-pine-soft)',
+                              borderColor: 'var(--status-pine-border)',
+                              color: 'var(--status-pine)'
+                            }
+                          : {})
                       }}
                       onClick={() => toggleItem('theoryDone', item.id)}
                       aria-pressed={theoryOk}
@@ -173,11 +188,17 @@ export function ChecklistPage() {
                   <td>
                     <button
                       type="button"
-                      className={`btn btn-sm ${labOk ? 'btn-primary' : ''}`}
+                      className="btn btn-sm"
                       style={{
                         width: 32,
                         padding: 0,
-                        ...(labOk ? { background: 'var(--nb-sky)', borderColor: '#111111', color: '#111111' } : {})
+                        ...(labOk
+                          ? {
+                              background: 'var(--accent-cobalt-soft)',
+                              borderColor: 'var(--accent-cobalt-border)',
+                              color: 'var(--accent-cobalt)'
+                            }
+                          : {})
                       }}
                       onClick={() => toggleItem('labDone', item.id)}
                       aria-pressed={labOk}
@@ -195,7 +216,14 @@ export function ChecklistPage() {
                         fontSize: '11.5px',
                         padding: '3px 6px',
                         whiteSpace: 'nowrap',
-                        ...(conf === 'review' ? { background: 'var(--nb-peach)', color: '#111111' } : {})
+                        ...(conf === 'review'
+                          ? {
+                              background: 'var(--status-ochre-soft)',
+                              borderColor: 'var(--status-ochre-border)',
+                              color: 'var(--status-ochre)',
+                              fontWeight: 600
+                            }
+                          : {})
                       }}
                       onClick={() => toggleReviewFlag(item.id)}
                       aria-pressed={conf === 'review'}
@@ -269,7 +297,7 @@ export function ChecklistPage() {
                   </td>
                   <td>
                     {item.gapNote ? (
-                      <div style={{ fontSize: '12px', color: '#111111', background: 'var(--nb-peach)', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: '2px solid #111111' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--status-ochre)', background: 'var(--status-ochre-soft)', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--status-ochre-border)' }}>
                         {item.gapNote}
                       </div>
                     ) : (
@@ -298,8 +326,17 @@ export function ChecklistPage() {
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                   <button
                     type="button"
-                    className={`btn btn-sm ${theoryOk ? 'btn-primary' : ''}`}
-                    style={theoryOk ? { background: 'var(--nb-mint)', borderColor: '#111111', color: '#111111' } : undefined}
+                    className="btn btn-sm"
+                    style={
+                      theoryOk
+                        ? {
+                            background: 'var(--status-pine-soft)',
+                            borderColor: 'var(--status-pine-border)',
+                            color: 'var(--status-pine)',
+                            fontWeight: 600
+                          }
+                        : undefined
+                    }
                     onClick={() => toggleItem('theoryDone', item.id)}
                   >
                     {theoryOk ? <Check size={13} /> : null}
@@ -307,8 +344,17 @@ export function ChecklistPage() {
                   </button>
                   <button
                     type="button"
-                    className={`btn btn-sm ${labOk ? 'btn-primary' : ''}`}
-                    style={labOk ? { background: 'var(--nb-sky)', borderColor: '#111111', color: '#111111' } : undefined}
+                    className="btn btn-sm"
+                    style={
+                      labOk
+                        ? {
+                            background: 'var(--accent-cobalt-soft)',
+                            borderColor: 'var(--accent-cobalt-border)',
+                            color: 'var(--accent-cobalt)',
+                            fontWeight: 600
+                          }
+                        : undefined
+                    }
                     onClick={() => toggleItem('labDone', item.id)}
                   >
                     {labOk ? <Check size={13} /> : null}
@@ -317,7 +363,16 @@ export function ChecklistPage() {
                   <button
                     type="button"
                     className="btn btn-sm"
-                    style={conf === 'review' ? { background: 'var(--nb-peach)', color: '#111111' } : undefined}
+                    style={
+                      conf === 'review'
+                        ? {
+                            background: 'var(--status-ochre-soft)',
+                            borderColor: 'var(--status-ochre-border)',
+                            color: 'var(--status-ochre)',
+                            fontWeight: 600
+                          }
+                        : undefined
+                    }
                     onClick={() => toggleReviewFlag(item.id)}
                   >
                     {conf === 'review' ? 'Revise' : 'Flag Revise'}
@@ -363,7 +418,7 @@ export function ChecklistPage() {
                 </div>
               )}
               {item.gapNote && (
-                <div style={{ fontSize: '12px', color: '#111111', background: 'var(--nb-peach)', padding: '8px', borderRadius: 'var(--radius-sm)', border: '2px solid #111111' }}>
+                <div style={{ fontSize: '12px', color: 'var(--status-ochre)', background: 'var(--status-ochre-soft)', padding: '8px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--status-ochre-border)' }}>
                   {item.gapNote}
                 </div>
               )}
