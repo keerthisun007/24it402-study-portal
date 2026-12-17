@@ -194,7 +194,8 @@ export const STUDY_PLAN: StudyDayTask[] = [
     focus: 'React Router (Params, Nested & Private Routes)',
     watchLinks: [
       { label: 'React Router Complete Course', channel: "Tutor Joe's", language: 'Tamil', duration: '1:09:18', url: 'https://www.youtube.com/watch?v=peancb3Dffc' },
-      { label: 'Protected Routes (v7)', channel: 'Tech with Mathan', language: 'Tamil', duration: '21:50', url: 'https://www.youtube.com/watch?v=YJVth2iAps4&t=1030s' }
+      { label: 'Protected Routes (#15)', channel: 'Codevolution', language: 'English', duration: '19:46', url: 'https://www.youtube.com/watch?v=X8eAbu1RWZ4' },
+      { label: 'Block Protected Access (@ 2:50:14)', channel: 'JVL code', language: 'Tamil', duration: '8m slice', url: 'https://www.youtube.com/watch?v=zgYd2VlP97g&t=10214s' }
     ],
     watchTasks: ['BrowserRouter, Routes, NavLink, useParams, Outlet nested routes & PrivateRoute'],
     practiceTask: 'Code Exercise 6: Multi-page router with `/courses/:courseId` and `<Navigate to="/login" />`.',
@@ -255,7 +256,7 @@ export const STUDY_PLAN: StudyDayTask[] = [
     focus: 'Performance Intro, Code Splitting & Lazy Loading',
     watchLinks: [
       { label: 'Lazy Loading & Code Splitting', channel: 'Tekcasts', language: 'Tamil', duration: '11:05', url: 'https://www.youtube.com/watch?v=LV9wRhA0UCs' },
-      { label: 'Router Lazy Loading', channel: 'Tech with Mathan', language: 'Tamil', duration: '6:21', url: 'https://www.youtube.com/watch?v=yHb3Xmc0wCg' }
+      { label: 'Router Lazy Loading (#14)', channel: 'Codevolution', language: 'English', duration: '6:53', url: 'https://www.youtube.com/watch?v=MJn4W7pR6RU' }
     ],
     watchTasks: ['React.lazy() + <Suspense fallback={...}> chunk splitting'],
     practiceTask: 'Wrap heavy route in React.lazy() and verify split JS chunks in DevTools Network tab.',

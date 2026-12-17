@@ -4,7 +4,7 @@ export const VERSION_MIGRATIONS: VersionMigrationItem[] = [
   {
     id: 'vm-router',
     area: 'React Router (v5 → v6 → v7)',
-    verifiedInCourses: 'Tekcasts (react-router-dom ^5.2.0) · JVL & Tutor Joe (v6, ^6.18.0) · Tech with Mathan (react-router ^7.0.2)',
+    verifiedInCourses: "Tekcasts (react-router-dom ^5.2.0) · JVL & Tutor Joe's & Codevolution (v6, ^6.18.0) · Latest package (react-router v7)",
     comparisons: [
       {
         versionLabel: 'v5 (Legacy — e.g. Tekcasts)',
@@ -27,7 +27,7 @@ export const VERSION_MIGRATIONS: VersionMigrationItem[] = [
         examNote: 'Primary exam/lab standard: exact matching by default, element={...} prop, and Outlet layouts.'
       },
       {
-        versionLabel: 'v7 (Latest — Mathan Part 2)',
+        versionLabel: 'v7 (Latest Package Import)',
         packageSpec: 'react-router@^7.0.2',
         keySyntax: [
           "import { BrowserRouter, Routes, Route, useParams } from 'react-router';",

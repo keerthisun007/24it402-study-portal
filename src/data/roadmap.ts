@@ -399,15 +399,15 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
     id: 'u3-router',
     unit: 3,
     topic: 'Client-Side Routing, Core Components, Dynamic Params (useParams), Nested Routes, Redirects & Private Routes',
-    title: 'React Router Complete Tutorial in Tamil + #16 Part 2 Protected Routes (v7)',
-    channel: "Tutor Joe's Stanley + Tech with Mathan",
-    language: 'Tamil',
-    duration: '1:09:18 + 21:50',
+    title: "React Router Complete Tutorial in Tamil (Tutor Joe's) + Protected Routes (JVL & Codevolution #15)",
+    channel: "Tutor Joe's Stanley + JVL code + Codevolution",
+    language: 'Tamil + English',
+    duration: '1:09:18 + 19:46',
     directUrl: 'https://www.youtube.com/watch?v=peancb3Dffc',
-    repoUrl: 'https://github.com/mathan26/youtube-tutorials/tree/master/react-router-tutorial',
-    verifiedVersion: 'Tutor Joe: v6 style (react-router-dom) · Mathan: react-router ^7.0.2',
+    verifiedVersion: "Tutor Joe's & Codevolution: react-router-dom v6 (declarative API identical in v7)",
     additionalLinks: [
-      { label: '#16 - React router tutorial in Tamil - Part 2 (useParams + Protected Routes)', url: 'https://www.youtube.com/watch?v=YJVth2iAps4', duration: '21:50', channel: 'Tech with Mathan', language: 'Tamil' }
+      { label: 'React Router #15 - Authentication & Protected Routes', url: 'https://www.youtube.com/watch?v=X8eAbu1RWZ4', duration: '19:46', channel: 'Codevolution', language: 'English' },
+      { label: 'Block Protected Routes in Tamil (@ 2:50:14)', url: 'https://www.youtube.com/watch?v=zgYd2VlP97g&t=10214s', duration: '8m slice', channel: 'JVL code', language: 'Tamil' }
     ],
     chapters: [
       { time: '8:56', seconds: 536, label: 'BrowserRouter' },
@@ -415,9 +415,9 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
       { time: '26:39', seconds: 1599, label: 'NavLink & Redirects' },
       { time: '34:24', seconds: 2064, label: 'Nested Routes & Layouts' },
       { time: '54:56', seconds: 3296, label: 'Dynamic Routing & Params' },
-      { time: '17:10', seconds: 1030, label: 'Protect Routes (Mathan)', videoId: 'YJVth2iAps4' }
+      { time: '2:50:14', seconds: 10214, label: 'Protect Routes (JVL)', videoId: 'zgYd2VlP97g' }
     ],
-    whySelected: 'Covers every router syllabus concept cleanly in Tamil while demonstrating both v6 (`react-router-dom`) and v7 (`react-router`).'
+    whySelected: 'Covers every router syllabus concept cleanly in Tamil while pairing JVL Block Access & Codevolution #15 Protected Routes.'
   },
   {
     id: 'u3-axios',
@@ -511,20 +511,18 @@ export const ROADMAP_ENTRIES: RoadmapEntry[] = [
     id: 'u4-lazy',
     unit: 4,
     topic: 'Performance Optimization Intro, Code Splitting & Lazy Loading',
-    title: 'ReactJS (Tamil) - Lazy Loading and Suspense - Session 31 + #17 Router Lazy Loading',
-    channel: 'Tekcasts Tamil + Tech with Mathan',
-    language: 'Tamil',
-    duration: '11:05 + 6:21',
+    title: 'ReactJS (Tamil) - Lazy Loading & Suspense (Session 31) + React Router #14 Lazy Loading',
+    channel: 'Tekcasts Tamil + Codevolution',
+    language: 'Tamil + English',
+    duration: '11:05 + 6:53',
     directUrl: 'https://www.youtube.com/watch?v=LV9wRhA0UCs',
-    verifiedVersion: 'Tekcasts: React ^17.0.2 · Mathan: react-router ^7.0.2 + Vite 6',
+    verifiedVersion: 'Tekcasts: React ^17.0.2 · Codevolution: React Router v6 + React.lazy()',
     additionalLinks: [
-      { label: '#17 - React Router Lazy loading in Tamil', url: 'https://www.youtube.com/watch?v=yHb3Xmc0wCg', duration: '6:21', channel: 'Tech with Mathan', language: 'Tamil' }
+      { label: 'React Router #14 - Lazy Loading', url: 'https://www.youtube.com/watch?v=MJn4W7pR6RU', duration: '6:53', channel: 'Codevolution', language: 'English' }
     ],
-    chapters: [
-      { time: '0:00', seconds: 0, label: 'How to Lazy load?', videoId: 'yHb3Xmc0wCg' },
-      { time: '4:30', seconds: 270, label: 'Suspense fallback', videoId: 'yHb3Xmc0wCg' }
-    ],
-    whySelected: '17 minutes total in Tamil showing production bundle chunk splitting with `React.lazy()` and `<Suspense>`.'
+    chapters: [],
+    chaptersNote: '18 minutes total across Tekcasts (Tamil) and Codevolution (English) demonstrating bundle code-splitting with React.lazy() & <Suspense>.',
+    whySelected: '18 minutes total showing production bundle chunk splitting with `React.lazy()` and `<Suspense>` from two trusted channels.'
   },
   {
     id: 'u4-react-query',

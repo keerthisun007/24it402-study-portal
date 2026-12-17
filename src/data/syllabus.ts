@@ -849,16 +849,25 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     unit: 3,
     section: 'Routing',
     topic: 'Private / protected routes',
-    mappedResourceIds: ['u3-router'],
-    mappedHint: 'Tech with Mathan #16 Part 2 (17:10 How to protect the routes? — react-router ^7.0.2)',
+    mappedResourceIds: ['u3-router', 'u3-axios'],
+    mappedHint: 'JVL Block Access (@ 2:50:14 Tamil) + Codevolution #15 Authentication & Protected Routes (X8eAbu1RWZ4)',
     bestVideo: {
-      title: '#16 - React router tutorial in Tamil Part 2 (Protect Routes @ 17:10)',
-      channel: 'Tech with Mathan',
+      title: 'Block Access & Protected Dashboard Route in Tamil (@ 2:50:14)',
+      channel: 'JVL code',
       language: 'Tamil',
-      duration: '21:50',
-      url: 'https://www.youtube.com/watch?v=YJVth2iAps4&t=1030s',
-      timestampNote: 'Starts @ 17:10 Protect Routes'
-    }
+      duration: '2:58:38',
+      url: 'https://www.youtube.com/watch?v=zgYd2VlP97g&t=10214s',
+      timestampNote: 'Starts @ 2:50:14 Block Access · English v6 guide next'
+    },
+    companionVideos: [
+      {
+        title: 'React Router #15 - Authentication & Protected Routes',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '19:46',
+        url: 'https://www.youtube.com/watch?v=X8eAbu1RWZ4'
+      }
+    ]
   },
   {
     id: 's3-rest-promises',
@@ -974,23 +983,30 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'Unit 3 Practice',
     isPractice: true,
     topic: 'Controlled inputs, reading inputs with useRef and fetching user data',
-    mappedResourceIds: ['u3-useref'],
-    mappedHint: 'Tech with Mathan #8 (UEH6hs76aVY) + Tamil Coding Wizard useRef (82ud9Hzg8t4)',
+    mappedResourceIds: ['u3-useref', 'u3-axios'],
+    mappedHint: 'Tamil Coding Wizard useRef (82ud9Hzg8t4) + JVL Fetching User Details (zgYd2VlP97g&t=8769s) + Mathan #8 (UEH6hs76aVY)',
     bestVideo: {
-      title: '#8 React JS Forms | Controlled & Un-Controlled Forms (Mathan)',
-      channel: 'Tech with Mathan',
+      title: 'React useRef Hook Explained in Tamil (DOM Access @ 10:40)',
+      channel: 'Tamil Coding Wizard',
       language: 'Tamil',
-      duration: '22:14',
-      url: 'https://www.youtube.com/watch?v=UEH6hs76aVY',
-      timestampNote: 'Controlled vs Uncontrolled'
+      duration: '18:09',
+      url: 'https://www.youtube.com/watch?v=82ud9Hzg8t4&t=640s',
+      timestampNote: 'useRef DOM read @ 10:40 · Fetch User Data & Controlled Form beside'
     },
     companionVideos: [
       {
-        title: 'React useRef Hook DOM Access',
-        channel: 'Tamil Coding Wizard',
+        title: 'Fetch Logged-in User Details (@ 2:26:09 Tamil)',
+        channel: 'JVL code',
         language: 'Tamil',
-        duration: '18:09',
-        url: 'https://www.youtube.com/watch?v=82ud9Hzg8t4&t=640s'
+        duration: '2:58:38',
+        url: 'https://www.youtube.com/watch?v=zgYd2VlP97g&t=8769s'
+      },
+      {
+        title: '#8 Controlled & Un-Controlled Forms (Tamil)',
+        channel: 'Tech with Mathan',
+        language: 'Tamil',
+        duration: '22:14',
+        url: 'https://www.youtube.com/watch?v=UEH6hs76aVY'
       }
     ]
   },
@@ -1084,7 +1100,7 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     section: 'Performance',
     topic: 'Performance optimization introduction, code splitting and lazy loading',
     mappedResourceIds: ['u4-lazy'],
-    mappedHint: 'Tekcasts Session 31 Lazy Loading (LV9wRhA0UCs) + Tech with Mathan #17 (yHb3Xmc0wCg)',
+    mappedHint: 'Tekcasts Session 31 Lazy Loading (LV9wRhA0UCs) + Codevolution #14 Route Lazy Loading (MJn4W7pR6RU)',
     bestVideo: {
       title: 'ReactJS (Tamil) - Lazy Loading and Suspense - Code Splitting - Session 31',
       channel: 'Tekcasts Tamil',
@@ -1095,11 +1111,11 @@ export const SYLLABUS_ITEMS: SyllabusItem[] = [
     },
     companionVideos: [
       {
-        title: '#17 - React Router Lazy Loading in Tamil',
-        channel: 'Tech with Mathan',
-        language: 'Tamil',
-        duration: '6:21',
-        url: 'https://www.youtube.com/watch?v=yHb3Xmc0wCg'
+        title: 'React Router #14 - Lazy Loading Routes',
+        channel: 'Codevolution',
+        language: 'English',
+        duration: '6:53',
+        url: 'https://www.youtube.com/watch?v=MJn4W7pR6RU'
       }
     ]
   },
