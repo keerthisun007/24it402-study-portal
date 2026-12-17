@@ -137,13 +137,13 @@ export function ChecklistPage() {
         <table className="data-table" style={{ tableLayout: 'fixed' }}>
           <thead>
             <tr>
-              <th style={{ width: '68px' }}>Studied</th>
+              <th style={{ width: '70px' }}>Studied</th>
               <th style={{ width: '64px' }}>Coded</th>
-              <th style={{ width: '88px' }}>Revise</th>
+              <th style={{ width: '104px' }}>Revise</th>
               <th style={{ width: '13%' }}>Unit / Area</th>
               <th style={{ width: '21%' }}>Verified Syllabus Topic</th>
-              <th style={{ width: '31%' }}>Verified YouTube Lessons</th>
-              <th style={{ width: '17%' }}>Status / Notes</th>
+              <th style={{ width: '30%' }}>Verified YouTube Lessons</th>
+              <th style={{ width: '16%' }}>Status / Notes</th>
             </tr>
           </thead>
           <tbody>
@@ -194,6 +194,7 @@ export function ChecklistPage() {
                         width: '100%',
                         fontSize: '11.5px',
                         padding: '3px 6px',
+                        whiteSpace: 'nowrap',
                         ...(conf === 'review' ? { background: 'var(--nb-peach)', color: '#111111' } : {})
                       }}
                       onClick={() => toggleReviewFlag(item.id)}
