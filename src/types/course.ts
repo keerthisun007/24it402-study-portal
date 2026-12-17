@@ -55,13 +55,23 @@ export interface SyllabusItem {
   gapNote?: string;
 }
 
+export interface StudyWatchButton {
+  label: string;
+  channel: string;
+  language: 'Tamil' | 'English';
+  duration: string;
+  url: string;
+}
+
 export interface StudyDayTask {
   id: string;
   week: number;
   dayRange: string;
   focus: string;
+  watchLinks: StudyWatchButton[];
   watchTasks: string[];
   practiceTask: string;
+  exerciseNumber?: number;
   resourceIds: string[];
 }
 

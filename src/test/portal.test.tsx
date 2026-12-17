@@ -54,9 +54,13 @@ describe('24IT402 Data Integrity', () => {
     }
   });
 
-  test('every study plan resource id exists in roadmap', () => {
+  test('every study plan day carries direct YouTube watch links and valid roadmap references', () => {
     const validIds = new Set(ROADMAP_ENTRIES.map(r => r.id));
     for (const block of STUDY_PLAN) {
+      expect(block.watchLinks.length).toBeGreaterThan(0);
+      for (const wl of block.watchLinks) {
+        expect(wl.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
+      }
       for (const id of block.resourceIds) {
         expect(validIds.has(id)).toBe(true);
       }
@@ -97,16 +101,17 @@ describe('Unit 5 Classic Redux Reducers', () => {
 });
 
 describe('24IT402 Portal Navigation & Live Sandboxes', () => {
-  test('renders Start Here section on Overview and navigates across sections', () => {
+  test('renders Start With These & Unit tabs on home and navigates cleanly to Plan and Labs', () => {
     window.location.hash = '#/';
     render(<App />);
     expect(screen.getByText(/E\. Start With These/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Unit 1/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: /A\. Video Roadmap/i }));
-    expect(screen.getByText(/A\. Unit-Wise Resource Roadmap/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: /6-Week Study Plan/i }));
+    expect(screen.getByRole('heading', { level: 1, name: /6-Week Study Plan/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: /D\. Exercises & Live Labs/i }));
-    expect(screen.getByText(/D\. Practical Exercises, Live Labs & Final Capstone/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: /Labs & Exercises/i }));
+    expect(screen.getByRole('heading', { level: 1, name: /Practice Labs & Final Project/i })).toBeInTheDocument();
   });
 
   test('live ErrorBoundary catches crash and recovers while keeping sibling alive', () => {

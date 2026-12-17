@@ -136,7 +136,11 @@ export function ChecklistPage() {
                     <button
                       type="button"
                       className={`btn btn-sm ${theoryOk ? 'btn-primary' : ''}`}
-                      style={{ width: 32, padding: 0 }}
+                      style={{
+                        width: 32,
+                        padding: 0,
+                        ...(theoryOk ? { background: 'var(--nb-mint)', borderColor: '#111111', color: '#111111' } : {})
+                      }}
                       onClick={() => toggleItem('theoryDone', item.id)}
                       aria-pressed={theoryOk}
                       title="Toggle Theory Done"
@@ -148,7 +152,11 @@ export function ChecklistPage() {
                     <button
                       type="button"
                       className={`btn btn-sm ${labOk ? 'btn-primary' : ''}`}
-                      style={{ width: 32, padding: 0, ...(labOk ? { background: 'var(--status-pine)', borderColor: 'var(--status-pine)' } : {}) }}
+                      style={{
+                        width: 32,
+                        padding: 0,
+                        ...(labOk ? { background: 'var(--nb-sky)', borderColor: '#111111', color: '#111111' } : {})
+                      }}
                       onClick={() => toggleItem('labDone', item.id)}
                       aria-pressed={labOk}
                       title="Toggle Lab Coded"
@@ -203,7 +211,7 @@ export function ChecklistPage() {
                   </td>
                   <td>
                     {item.gapNote ? (
-                      <div style={{ fontSize: '12px', color: 'var(--status-ochre)', background: 'var(--status-ochre-soft)', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--status-ochre-border)' }}>
+                      <div style={{ fontSize: '12px', color: '#111111', background: 'var(--nb-peach)', padding: '8px 10px', borderRadius: 'var(--radius-sm)', border: '2px solid #111111' }}>
                         {item.gapNote}
                       </div>
                     ) : (
@@ -232,6 +240,7 @@ export function ChecklistPage() {
                   <button
                     type="button"
                     className={`btn btn-sm ${theoryOk ? 'btn-primary' : ''}`}
+                    style={theoryOk ? { background: 'var(--nb-mint)', borderColor: '#111111', color: '#111111' } : undefined}
                     onClick={() => toggleItem('theoryDone', item.id)}
                   >
                     {theoryOk ? <Check size={13} /> : null}
@@ -240,7 +249,7 @@ export function ChecklistPage() {
                   <button
                     type="button"
                     className={`btn btn-sm ${labOk ? 'btn-primary' : ''}`}
-                    style={labOk ? { background: 'var(--status-pine)', borderColor: 'var(--status-pine)' } : undefined}
+                    style={labOk ? { background: 'var(--nb-sky)', borderColor: '#111111', color: '#111111' } : undefined}
                     onClick={() => toggleItem('labDone', item.id)}
                   >
                     {labOk ? <Check size={13} /> : null}
@@ -274,7 +283,7 @@ export function ChecklistPage() {
                 </div>
               )}
               {item.gapNote && (
-                <div style={{ fontSize: '12px', color: 'var(--status-ochre)', background: 'var(--status-ochre-soft)', padding: '8px', borderRadius: '6px' }}>
+                <div style={{ fontSize: '12px', color: '#111111', background: 'var(--nb-peach)', padding: '8px', borderRadius: 'var(--radius-sm)', border: '2px solid #111111' }}>
                   {item.gapNote}
                 </div>
               )}

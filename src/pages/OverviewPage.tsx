@@ -1,179 +1,376 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, CalendarDays, CheckCircle2, CheckSquare, FileText, FlaskConical, GitCompare } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowUpRight, CalendarDays, Check, ChevronDown, ChevronUp, FolderGit2, HelpCircle, Play } from 'lucide-react';
 import { START_HERE_ITEMS } from '../data/startHere';
 import { SYLLABUS_ITEMS } from '../data/syllabus';
 import { ROADMAP_ENTRIES } from '../data/roadmap';
+import { UnitNumber } from '../types/course';
 import { useProgress } from '../context/ProgressContext';
 
-const UNIT_SUMMARIES = [
-  { unit: 1, name: 'Web Foundations & Advanced TypeScript', detail: 'HTML, CSS, Bootstrap, JS DOM & OOP, TypeScript' },
-  { unit: 2, name: 'React Foundations', detail: 'JSX, Virtual DOM, Props, useState, useEffect, Lists' },
-  { unit: 3, name: 'Forms, Routing & APIs', detail: 'Controlled/useRef, RHF, React Router, Axios, RxJS' },
-  { unit: 4, name: 'Advanced React', detail: 'Error Boundaries, HOCs, Render Props, Lazy, React Query' },
-  { unit: 5, name: 'Testing, Context & Redux', detail: 'Jest, RTL, Context.Consumer, Classic Redux & Thunk' }
-];
+const UNIT_META: Record<UnitNumber, { label: string; sub: string }> = {
+  1: { label: 'Unit 1', sub: 'HTML, CSS, Bootstrap, JS & TypeScript' },
+  2: { label: 'Unit 2', sub: 'React Core, State, Effects & Lists' },
+  3: { label: 'Unit 3', sub: 'Forms, React Router, Axios & RxJS' },
+  4: { label: 'Unit 4', sub: 'Error Boundaries, HOCs, Lazy & React Query' },
+  5: { label: 'Unit 5', sub: 'Testing, Context API & Redux/Thunk' }
+};
+
+function buildChapterUrl(baseUrl: string, seconds?: number, videoId?: string) {
+  if (videoId) {
+    return seconds != null
+      ? `https://www.youtube.com/watch?v=${videoId}&t=${seconds}s`
+      : `https://www.youtube.com/watch?v=${videoId}`;
+  }
+  if (seconds == null || !baseUrl.includes('watch?v=')) return baseUrl;
+  return `${baseUrl}&t=${seconds}s`;
+}
 
 export function OverviewPage() {
-  const { state, stats } = useProgress();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const unitParam = Number(searchParams.get('unit'));
+  const activeUnit: UnitNumber =
+    unitParam >= 1 && unitParam <= 5 ? (unitParam as UnitNumber) : 1;
+
+  const [langFilter, setLangFilter] = useState<'All' | 'Tamil' | 'English'>('All');
+  const [showStartQueue, setShowStartQueue] = useState(true);
+  const [showPlaylists, setShowPlaylists] = useState(false);
+  const [openTipId, setOpenTipId] = useState<string | null>(null);
+
+  const { state, toggleItem } = useProgress();
+
+  const unitItems = useMemo(() => {
+    return SYLLABUS_ITEMS.filter(item => {
+      if (item.unit !== activeUnit) return false;
+      if (langFilter !== 'All' && item.bestVideo.language !== langFilter) return false;
+      return true;
+    });
+  }, [activeUnit, langFilter]);
+
+  const sections = useMemo(() => {
+    const groups: { name: string; items: typeof unitItems }[] = [];
+    for (const item of unitItems) {
+      let g = groups.find(x => x.name === item.section);
+      if (!g) {
+        g = { name: item.section, items: [] };
+        groups.push(g);
+      }
+      g.items.push(item);
+    }
+    return groups;
+  }, [unitItems]);
+
+  const unitPlaylists = useMemo(
+    () => ROADMAP_ENTRIES.filter(r => r.unit === activeUnit),
+    [activeUnit]
+  );
+
+  const selectUnit = (u: UnitNumber) => {
+    setSearchParams({ unit: String(u) });
+    setOpenTipId(null);
+  };
 
   return (
     <div className="stack-lg">
-      <header className="view-header">
+      {/* Compact Header */}
+      <header className="view-header" style={{ marginBottom: '4px' }}>
         <div>
-          <span className="brand-code">24IT402 Study Portal</span>
-          <h1 className="view-title">Web Development Frameworks — End-to-End Study Workbench</h1>
+          <span className="brand-code">24IT402 · Watch &amp; Practice</span>
+          <h1 className="view-title">Step-by-Step YouTube Course Map</h1>
           <p className="view-lead">
-            Verified Tamil-first YouTube roadmap, complete syllabus &amp; gap audit, 6-week daily schedule,
-            live React labs, and 11 hands-on exercises aligned for university theory exams and practical labs.
+            Pick a unit below, click any <strong>Watch</strong> button to open that exact YouTube topic, and check it off.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <Link to="/roadmap" className="btn btn-primary">
-            <BookOpen size={15} />
-            <span>Open Video Roadmap</span>
+          <Link to="/plan" className="btn btn-primary">
+            <CalendarDays size={15} />
+            <span>Open 6-Week Plan</span>
           </Link>
-          <Link to="/full-guide" className="btn">
-            <FileText size={15} />
-            <span>Print / Full View</span>
+          <Link to="/labs" className="btn">
+            <span>Practice Labs</span>
           </Link>
         </div>
       </header>
 
-      {/* Unit Readiness Overview Strip */}
-      <section aria-label="Unit mastery overview">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px' }}>
-          <h2 style={{ fontSize: '17px' }}>Syllabus Coverage by Unit</h2>
-          <span className="mono" style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)' }}>
-            {stats.theoryCount}/{stats.totalSyllabus} theory · {stats.labCount}/{stats.totalSyllabus} lab · {stats.watchedCount}/{stats.totalVideos} videos
-          </span>
-        </div>
-        <div className="grid-3">
-          {UNIT_SUMMARIES.map(u => {
-            const unitTopics = SYLLABUS_ITEMS.filter(item => item.unit === u.unit);
-            const unitVideos = ROADMAP_ENTRIES.filter(v => v.unit === u.unit);
-            const doneTheory = unitTopics.filter(t => state.theoryDone.includes(t.id)).length;
-            const doneVideos = unitVideos.filter(v => state.watchedVideos.includes(v.id)).length;
-            const pct = Math.round((doneTheory / unitTopics.length) * 100);
-            return (
-              <Link
-                key={u.unit}
-                to={`/roadmap?unit=${u.unit}`}
-                className="panel"
-                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', gap: '8px' }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent-cobalt)' }}>
-                    Unit {u.unit}
-                  </span>
-                  <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-tertiary)' }}>
-                    {pct}% audited
-                  </span>
-                </div>
-                <div style={{ fontWeight: 600, fontSize: '14.5px', lineHeight: 1.3 }}>{u.name}</div>
-                <div style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)' }}>{u.detail}</div>
-                <div className="progress-track" style={{ marginTop: 'auto' }}>
-                  <div className="progress-fill pine" style={{ width: `${pct}%` }} />
-                </div>
-                <div className="mono" style={{ fontSize: '11.5px', color: 'var(--ink-muted)' }}>
-                  {doneVideos}/{unitVideos.length} playlists · {doneTheory}/{unitTopics.length} topics
-                </div>
-              </Link>
-            );
-          })}
-          <div className="panel-recessed" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '10px' }}>
-            <div>
-              <div style={{ fontWeight: 600, fontSize: '14.5px' }}>Quick Jump Sections</div>
-              <p style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)', marginTop: '4px' }}>
-                Verify version changes or run interactive React Error Boundary &amp; Redux labs directly.
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              <Link to="/checklist" className="btn btn-sm"><CheckSquare size={13} /> Gaps</Link>
-              <Link to="/plan" className="btn btn-sm"><CalendarDays size={13} /> 6-Week Plan</Link>
-              <Link to="/labs" className="btn btn-sm"><FlaskConical size={13} /> Live Labs</Link>
-              <Link to="/versions" className="btn btn-sm"><GitCompare size={13} /> Versions</Link>
-            </div>
+      {/* Collapsible Week-1 Start Here Strip */}
+      <section className="panel" aria-labelledby="start-here-heading" style={{ padding: '16px 18px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <span className="badge badge-tamil">Day 1 Start</span>
+            <h2 id="start-here-heading" style={{ fontSize: '16px' }}>E. Start With These (First 5 Videos)</h2>
           </div>
-        </div>
-      </section>
-
-      {/* Section E: Start With These */}
-      <section className="panel-lift" aria-labelledby="start-here-heading">
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '10px', marginBottom: '16px' }}>
-          <div>
-            <h2 id="start-here-heading" style={{ fontSize: '19px' }}>E. Start With These (Week 1 Priority Queue)</h2>
-            <p style={{ fontSize: '13.5px', color: 'var(--ink-secondary)', marginTop: '4px' }}>
-              Watch these 5 verified tutorials in order before moving into DOM OOP or TypeScript.
-            </p>
-          </div>
-          <Link to="/plan" className="btn btn-sm">Open Daily Schedule</Link>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setShowStartQueue(s => !s)}
+          >
+            {showStartQueue ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            <span>{showStartQueue ? 'Hide' : 'Show 5 Videos'}</span>
+          </button>
         </div>
 
-        <div className="stack-sm">
-          {START_HERE_ITEMS.map(item => (
-            <div
-              key={item.step}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'auto minmax(0, 1fr) auto',
-                gap: '14px',
-                alignItems: 'center',
-                padding: '12px 14px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--surface-canvas)',
-                border: '1px solid var(--border-subtle)'
-              }}
-            >
-              <span
-                className="mono"
+        {showStartQueue && (
+          <div className="stack-sm" style={{ marginTop: '12px' }}>
+            {START_HERE_ITEMS.map(item => (
+              <div
+                key={item.step}
                 style={{
-                  width: 30,
-                  height: 30,
-                  display: 'inline-flex',
+                  display: 'flex',
+                  flexWrap: 'wrap',
                   alignItems: 'center',
-                  justifyContent: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                  padding: '10px 12px',
                   borderRadius: 'var(--radius-sm)',
-                  background: 'var(--accent-cobalt-soft)',
-                  color: 'var(--accent-cobalt)',
-                  fontWeight: 700,
-                  fontSize: '13px'
+                  background: 'var(--surface-canvas)',
+                  border: '1px solid var(--border-subtle)'
                 }}
               >
-                {item.step}
-              </span>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontWeight: 600, fontSize: '14px' }}>{item.title}</span>
-                  <span className={`badge ${item.language === 'Tamil' ? 'badge-tamil' : 'badge-english'}`}>
-                    {item.language}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 260px' }}>
+                  <span
+                    className="mono"
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: '5px',
+                      background: 'var(--accent-cobalt-soft)',
+                      color: 'var(--accent-cobalt)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 700,
+                      fontSize: '12px',
+                      flexShrink: 0
+                    }}
+                  >
+                    {item.step}
                   </span>
-                  <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-tertiary)' }}>
-                    {item.duration}
-                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 600, fontSize: '13.5px' }}>{item.title}</div>
+                    <div style={{ fontSize: '12px', color: 'var(--ink-tertiary)' }}>
+                      {item.channel} · <span className="mono">{item.duration}</span> · {item.watchRange}
+                    </div>
+                  </div>
                 </div>
-                <div style={{ fontSize: '12.5px', color: 'var(--ink-secondary)', marginTop: '3px' }}>
-                  <strong>{item.channel}</strong> — Watch: <span className="mono">{item.watchRange}</span>. {item.covers}
-                </div>
+                <a href={item.url} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary">
+                  <Play size={12} />
+                  <span>Watch</span>
+                </a>
               </div>
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-sm"
-                style={{ whiteSpace: 'nowrap' }}
-              >
-                <span>Watch</span>
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section className="callout callout-cobalt" style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-        <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-        <div>
-          <strong>Verification Guarantee:</strong> Every YouTube video URL, chapter timestamp, channel name, and companion GitHub <code className="mono">package.json</code> version across this website was verified directly before inclusion — zero invented links or auto-generated timestamps.
+      {/* Unit Stepper + Language Toggle */}
+      <section className="stack-md">
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+          <div className="pill-group" role="tablist" aria-label="Select Unit">
+            {([1, 2, 3, 4, 5] as UnitNumber[]).map(u => {
+              const allU = SYLLABUS_ITEMS.filter(x => x.unit === u);
+              const doneU = allU.filter(x => state.theoryDone.includes(x.id)).length;
+              return (
+                <button
+                  key={u}
+                  type="button"
+                  className={`pill-btn ${activeUnit === u ? 'active' : ''}`}
+                  onClick={() => selectUnit(u)}
+                >
+                  {UNIT_META[u].label} ({doneU}/{allU.length})
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="pill-group" aria-label="Filter Language">
+              {(['All', 'Tamil', 'English'] as const).map(lang => (
+                <button
+                  key={lang}
+                  type="button"
+                  className={`pill-btn ${langFilter === lang ? 'active' : ''}`}
+                  onClick={() => setLangFilter(lang)}
+                >
+                  {lang}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowPlaylists(p => !p)}
+            >
+              {showPlaylists ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              <span>Full Playlists ({unitPlaylists.length})</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Unit Title Banner */}
+        <div className="panel-recessed" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <div>
+            <span className="mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-cobalt)' }}>
+              {UNIT_META[activeUnit].label.toUpperCase()}
+            </span>
+            <h2 style={{ fontSize: '18px', marginTop: '2px' }}>{UNIT_META[activeUnit].sub}</h2>
+          </div>
+          <Link to="/checklist" className="btn btn-sm">
+            <span>All 61 Syllabus Topics</span>
+            <ArrowUpRight size={13} />
+          </Link>
+        </div>
+
+        {/* Optional Expanded Full Playlists + Timestamp Chips */}
+        {showPlaylists && (
+          <div className="grid-2">
+            {unitPlaylists.map(pl => (
+              <div key={pl.id} className="panel stack-sm" style={{ padding: '14px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'flex-start' }}>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: '14px' }}>{pl.title}</div>
+                    <div style={{ fontSize: '12px', color: 'var(--ink-tertiary)', marginTop: '2px' }}>
+                      {pl.channel} · {pl.language} · <span className="mono">{pl.duration}</span>
+                    </div>
+                  </div>
+                  <a href={pl.directUrl} target="_blank" rel="noreferrer" className="btn btn-sm">
+                    <span>Open</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                </div>
+                {pl.repoUrl && (
+                  <a href={pl.repoUrl} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--status-pine)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <FolderGit2 size={12} /> Code Repo
+                  </a>
+                )}
+                {pl.chapters.length > 0 && (
+                  <div className="chapter-list">
+                    {pl.chapters.map((ch, i) => (
+                      <a
+                        key={`${ch.time}-${i}`}
+                        href={buildChapterUrl(pl.directUrl, ch.seconds, ch.videoId)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="chapter-chip"
+                      >
+                        <span className="chapter-time">{ch.time}</span>
+                        <span>{ch.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Grouped Syllabus Topic Watchlist (Clean, Scannable, Low Text) */}
+        <div className="stack-md">
+          {sections.map(sec => (
+            <div key={sec.name} className="panel stack-sm" style={{ padding: '16px 18px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #111111', paddingBottom: '8px' }}>
+                <h3 style={{ fontSize: '15px', color: 'var(--accent-cobalt)' }}>{sec.name}</h3>
+                <span className="mono" style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
+                  {sec.items.length} topics
+                </span>
+              </div>
+
+              <div className="stack-sm">
+                {sec.items.map(item => {
+                  const theoryDone = state.theoryDone.includes(item.id);
+                  const labDone = state.labDone.includes(item.id);
+                  const tipOpen = openTipId === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      style={{
+                        padding: '10px 12px',
+                        borderRadius: 'var(--radius-sm)',
+                        background: theoryDone ? 'rgba(158, 240, 200, 0.35)' : 'var(--surface-canvas)',
+                        border: '2px solid #111111'
+                      }}
+                    >
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 280px', minWidth: 0 }}>
+                          <button
+                            type="button"
+                            className={`btn btn-sm ${theoryDone ? 'btn-primary' : ''}`}
+                            style={{
+                              height: 28,
+                              padding: '0 8px',
+                              fontSize: '11.5px',
+                              ...(theoryDone ? { background: 'var(--nb-mint)', color: '#111111' } : {})
+                            }}
+                            onClick={() => toggleItem('theoryDone', item.id)}
+                            title="Mark Theory Done"
+                          >
+                            {theoryDone ? <Check size={12} /> : null}
+                            <span>Theory</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            className={`btn btn-sm ${labDone ? 'btn-primary' : ''}`}
+                            style={{
+                              height: 28,
+                              padding: '0 8px',
+                              fontSize: '11.5px',
+                              ...(labDone ? { background: 'var(--nb-sky)', color: '#111111' } : {})
+                            }}
+                            onClick={() => toggleItem('labDone', item.id)}
+                            title="Mark Lab Coded"
+                          >
+                            {labDone ? <Check size={12} /> : null}
+                            <span>Lab</span>
+                          </button>
+
+                          <span style={{ fontWeight: 600, fontSize: '13.5px' }}>{item.topic}</span>
+                          {item.isPractice && <span className="badge badge-english">Practice</span>}
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                          <span className={`badge ${item.bestVideo.language === 'Tamil' ? 'badge-tamil' : 'badge-english'}`}>
+                            {item.bestVideo.language}
+                          </span>
+                          <span className="mono" style={{ fontSize: '11.5px', color: 'var(--ink-tertiary)' }}>
+                            {item.bestVideo.duration}
+                          </span>
+
+                          {item.gapNote && (
+                            <button
+                              type="button"
+                              className="badge badge-gap"
+                              style={{ border: '2px solid #111111', cursor: 'pointer' }}
+                              onClick={() => setOpenTipId(tipOpen ? null : item.id)}
+                              title="Show exam tip"
+                            >
+                              <HelpCircle size={11} />
+                              <span>Tip</span>
+                            </button>
+                          )}
+
+                          <a
+                            href={item.bestVideo.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-sm btn-primary"
+                            title={`${item.bestVideo.title} (${item.bestVideo.channel})`}
+                          >
+                            <Play size={12} />
+                            <span>{item.bestVideo.channel.split('+')[0].trim()}</span>
+                          </a>
+                        </div>
+                      </div>
+
+                      {tipOpen && item.gapNote && (
+                        <div style={{ marginTop: '8px', fontSize: '12.5px', color: 'var(--status-ochre)', background: 'var(--status-ochre-soft)', padding: '6px 10px', borderRadius: '5px' }}>
+                          {item.gapNote}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </div>

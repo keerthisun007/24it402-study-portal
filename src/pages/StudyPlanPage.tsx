@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Clock } from 'lucide-react';
+import { Check, Clock, Code2, Play } from 'lucide-react';
 import { STUDY_PLAN } from '../data/studyPlan';
 import { useProgress } from '../context/ProgressContext';
 
 const WEEK_TITLES: Record<number, string> = {
-  1: 'Week 1 — HTML, CSS, Bootstrap & JavaScript Basics',
-  2: 'Week 2 — JS DOM, OOP & Complete TypeScript',
-  3: 'Week 3 — React Foundations & Class Component Prep',
-  4: 'Week 4 — Controlled/RHF Forms, React Router, Axios & RxJS',
-  5: 'Week 5 — Error Boundaries, HOCs, Lazy Loading & React Query',
-  6: 'Week 6 — Context, Classic Redux/Thunk, Jest/RTL & Capstone'
+  1: 'Week 1 · HTML, CSS, Bootstrap & JS Basics',
+  2: 'Week 2 · JS DOM, OOP & TypeScript',
+  3: 'Week 3 · React Core, Props, State & Lists',
+  4: 'Week 4 · Forms, React Router, Axios & RxJS',
+  5: 'Week 5 · Error Boundaries, HOCs, Lazy & React Query',
+  6: 'Week 6 · Context, Redux/Thunk, Testing & Capstone'
 };
 
 export function StudyPlanPage() {
-  const [activeWeek, setActiveWeek] = useState<'all' | number>('all');
+  const [activeWeek, setActiveWeek] = useState<'all' | number>(1);
   const { state, toggleItem, stats } = useProgress();
 
   const visibleWeeks = activeWeek === 'all' ? [1, 2, 3, 4, 5, 6] : [activeWeek];
@@ -23,34 +23,38 @@ export function StudyPlanPage() {
     <div className="stack-md">
       <header className="view-header">
         <div>
-          <h1 className="view-title">C. 6-Week Study Plan (1.5–2 Hours Daily)</h1>
+          <h1 className="view-title">6-Week Study Plan (1.5–2 Hours / Day)</h1>
           <p className="view-lead">
-            Split each daily study block using the topbar timer: <strong>45 min focused video + notes</strong> followed immediately by <strong>45–60 min hands-on coding</strong> without copy-pasting.
+            Follow one week at a time. Each day has direct YouTube buttons to watch (45 min) + one coding step (45 min).
           </p>
         </div>
         <div className="badge badge-tamil mono" style={{ padding: '6px 12px', fontSize: '13px' }}>
-          {stats.planCount}/{stats.totalPlan} blocks completed
+          {stats.planCount}/{stats.totalPlan} days done
         </div>
       </header>
 
       <div className="pill-group" role="tablist" aria-label="Select Week">
+        {[1, 2, 3, 4, 5, 6].map(w => {
+          const wDays = STUDY_PLAN.filter(d => d.week === w);
+          const wDone = wDays.filter(d => state.planDone.includes(d.id)).length;
+          return (
+            <button
+              key={w}
+              type="button"
+              className={`pill-btn ${activeWeek === w ? 'active' : ''}`}
+              onClick={() => setActiveWeek(w)}
+            >
+              Week {w} ({wDone}/{wDays.length})
+            </button>
+          );
+        })}
         <button
           type="button"
           className={`pill-btn ${activeWeek === 'all' ? 'active' : ''}`}
           onClick={() => setActiveWeek('all')}
         >
-          All 6 Weeks
+          All Weeks
         </button>
-        {[1, 2, 3, 4, 5, 6].map(w => (
-          <button
-            key={w}
-            type="button"
-            className={`pill-btn ${activeWeek === w ? 'active' : ''}`}
-            onClick={() => setActiveWeek(w)}
-          >
-            Week {w}
-          </button>
-        ))}
       </div>
 
       <div className="stack-lg">
@@ -59,8 +63,8 @@ export function StudyPlanPage() {
           const doneCount = days.filter(d => state.planDone.includes(d.id)).length;
           return (
             <section key={weekNum} className="panel stack-md">
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px' }}>
-                <h2 style={{ fontSize: '18px' }}>{WEEK_TITLES[weekNum]}</h2>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '10px' }}>
+                <h2 style={{ fontSize: '17px' }}>{WEEK_TITLES[weekNum]}</h2>
                 <span className="mono" style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)' }}>
                   {doneCount}/{days.length} complete
                 </span>
@@ -75,7 +79,7 @@ export function StudyPlanPage() {
                       style={{
                         display: 'grid',
                         gridTemplateColumns: 'auto minmax(0, 1fr)',
-                        gap: '14px',
+                        gap: '12px',
                         padding: '14px',
                         borderRadius: 'var(--radius-md)',
                         border: '1px solid var(--border-subtle)',
@@ -90,11 +94,11 @@ export function StudyPlanPage() {
                           height: 34,
                           padding: 0,
                           marginTop: '2px',
-                          ...(done ? { background: 'var(--status-pine)', borderColor: 'var(--status-pine)' } : {})
+                          ...(done ? { background: 'var(--nb-mint)', color: '#111111' } : {})
                         }}
                         onClick={() => toggleItem('planDone', day.id)}
                         aria-pressed={done}
-                        title={done ? 'Mark block incomplete' : 'Mark block completed'}
+                        title={done ? 'Mark incomplete' : 'Mark complete'}
                       >
                         {done ? <Check size={15} /> : ''}
                       </button>
@@ -108,23 +112,60 @@ export function StudyPlanPage() {
                           </span>
                         </div>
 
-                        <div style={{ fontSize: '13.5px', color: 'var(--ink-secondary)' }}>
-                          <strong style={{ color: 'var(--ink-primary)' }}>Watch &amp; Notes:</strong>
-                          <ul style={{ margin: '4px 0 0', paddingLeft: '18px' }}>
-                            {day.watchTasks.map((t, i) => (
-                              <li key={i}>{t}</li>
-                            ))}
-                          </ul>
+                        {/* Direct Clickable Watch Buttons */}
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+                          <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--ink-secondary)', marginRight: '4px' }}>
+                            1. Watch:
+                          </span>
+                          {day.watchLinks.map(wl => (
+                            <a
+                              key={`${day.id}-${wl.url}-${wl.label}`}
+                              href={wl.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-sm btn-primary"
+                              style={{ height: 'auto', minHeight: 28, padding: '4px 9px' }}
+                            >
+                              <Play size={11} />
+                              <span>{wl.label}</span>
+                              <span
+                                className="mono"
+                                style={{
+                                  fontSize: '10.5px',
+                                  paddingLeft: '5px',
+                                  borderLeft: '1.5px solid #111111'
+                                }}
+                              >
+                                {wl.language === 'Tamil' ? 'TA' : 'EN'} · {wl.duration}
+                              </span>
+                            </a>
+                          ))}
                         </div>
 
-                        <div style={{ fontSize: '13.5px', background: 'var(--surface-paper)', padding: '9px 12px', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
-                          <strong style={{ color: 'var(--accent-cobalt)' }}>Hands-on Practice:</strong> {day.practiceTask}
-                        </div>
-
-                        <div>
-                          <Link to="/labs" style={{ fontSize: '12.5px', fontWeight: 500 }}>
-                            Jump to Exercises &amp; Live Sandboxes
-                          </Link>
+                        {/* Practice Line + Direct Exercise Link */}
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '8px',
+                            fontSize: '13px',
+                            background: 'var(--surface-paper)',
+                            padding: '8px 12px',
+                            borderRadius: '6px',
+                            border: '1px solid var(--border-subtle)'
+                          }}
+                        >
+                          <div>
+                            <strong style={{ color: 'var(--accent-cobalt)' }}>2. Code:</strong> {day.practiceTask}
+                          </div>
+                          {day.exerciseNumber != null && (
+                            <Link to={`/labs?ex=${day.exerciseNumber}`} className="btn btn-sm" style={{ flexShrink: 0 }}>
+                              <Code2 size={13} />
+                              <span>Starter Code Ex. {day.exerciseNumber}</span>
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>

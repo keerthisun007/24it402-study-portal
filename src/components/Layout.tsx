@@ -1,56 +1,44 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  BookOpen,
   CalendarDays,
-  CheckSquare,
   Compass,
   FileText,
   FlaskConical,
   GitCompare,
+  ListChecks,
   Menu,
   X
 } from 'lucide-react';
-import { ROADMAP_ENTRIES } from '../data/roadmap';
 import { SYLLABUS_ITEMS } from '../data/syllabus';
 import { PRACTICAL_EXERCISES } from '../data/exercises';
+import { STUDY_PLAN } from '../data/studyPlan';
 import { useProgress } from '../context/ProgressContext';
 import { StudyTimer } from './StudyTimer';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview & Start Here', icon: Compass, badge: 'Start' },
-  { to: '/roadmap', label: 'A. Video Roadmap', icon: BookOpen, badge: String(ROADMAP_ENTRIES.length) },
-  { to: '/checklist', label: 'B. Syllabus & Gaps', icon: CheckSquare, badge: String(SYLLABUS_ITEMS.length) },
-  { to: '/plan', label: 'C. 6-Week Study Plan', icon: CalendarDays, badge: '6w' },
-  { to: '/labs', label: 'D. Exercises & Live Labs', icon: FlaskConical, badge: `${PRACTICAL_EXERCISES.length}+1` },
-  { to: '/versions', label: 'Versions & Prereqs', icon: GitCompare, badge: 'Guide' },
-  { to: '/full-guide', label: 'End-to-End Print View', icon: FileText, badge: 'All' }
+  { to: '/', label: 'Start & Unit Videos', icon: Compass, badge: 'U1–5' },
+  { to: '/plan', label: '6-Week Study Plan', icon: CalendarDays, badge: `${STUDY_PLAN.length}` },
+  { to: '/labs', label: 'Labs & Exercises', icon: FlaskConical, badge: `${PRACTICAL_EXERCISES.length}+1` },
+  { to: '/versions', label: 'Version Cheatsheet', icon: GitCompare, badge: 'Guide' },
+  { to: '/checklist', label: 'Full Syllabus Table', icon: ListChecks, badge: String(SYLLABUS_ITEMS.length) },
+  { to: '/full-guide', label: 'Print / PDF View', icon: FileText, badge: 'PDF' }
 ];
 
 const ROUTE_CONTEXT: Record<string, string> = {
-  '/': 'Section E · Course Launchpad & First Week Kickoff',
-  '/roadmap': 'Section A · Verified Tamil-First YouTube Roadmap & Chapters',
-  '/checklist': 'Section B · Every Syllabus Topic Mapped + Honest Gap Notes',
-  '/plan': 'Section C · 1.5–2 Hours Daily 6-Week Study Plan',
-  '/labs': 'Section D · Interactive Live Sandboxes, 11 Exercises & Capstone',
-  '/versions': 'Tool Versions, Class Component Prereq & Separated Non-Syllabus Topics',
-  '/full-guide': 'Printable Complete End-to-End Course Reference'
+  '/': '24IT402 · Watch by Unit',
+  '/roadmap': '24IT402 · Unit Video Playlists',
+  '/checklist': '24IT402 · Full Syllabus Table',
+  '/plan': '24IT402 · 6-Week Daily Schedule',
+  '/labs': '24IT402 · Interactive Labs & Exercises',
+  '/versions': '24IT402 · Version Cheatsheet',
+  '/full-guide': '24IT402 · Printable Handbook'
 };
 
 export function Layout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { pathname } = useLocation();
-  const { stats, state, resetAll } = useProgress();
-
-  const handleExport = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = '24it402-progress.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const { stats, resetAll } = useProgress();
 
   return (
     <div className="app-shell">
@@ -74,8 +62,8 @@ export function Layout() {
               </button>
             )}
           </div>
-          <div className="brand-title">Web Development Frameworks</div>
-          <div className="brand-sub">Tamil-First Theory &amp; Lab Companion</div>
+          <div className="brand-title">Web Dev Frameworks</div>
+          <div className="brand-sub">Click a unit, watch YT, code the lab.</div>
         </div>
 
         <nav className="nav-list">
@@ -99,26 +87,13 @@ export function Layout() {
 
         <div className="rail-progress">
           <div className="rail-progress-title" style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span>Course Readiness</span>
+            <span>Your Progress</span>
             <span className="mono" style={{ color: 'var(--accent-cobalt)' }}>{stats.overallPercent}%</span>
           </div>
 
           <div className="progress-row">
             <div className="progress-meta">
-              <span>Videos watched</span>
-              <span className="mono">{stats.watchedCount}/{stats.totalVideos}</span>
-            </div>
-            <div className="progress-track">
-              <div
-                className="progress-fill"
-                style={{ width: `${(stats.watchedCount / stats.totalVideos) * 100}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="progress-row">
-            <div className="progress-meta">
-              <span>Theory checked</span>
+              <span>Topics checked</span>
               <span className="mono">{stats.theoryCount}/{stats.totalSyllabus}</span>
             </div>
             <div className="progress-track">
@@ -131,35 +106,33 @@ export function Layout() {
 
           <div className="progress-row">
             <div className="progress-meta">
-              <span>Labs &amp; exercises</span>
+              <span>Labs &amp; plan</span>
               <span className="mono">
-                {stats.labCount + stats.exercisesCount}/{stats.totalSyllabus + stats.totalExercises}
+                {stats.exercisesCount + stats.planCount}/{stats.totalExercises + stats.totalPlan}
               </span>
             </div>
             <div className="progress-track">
               <div
-                className="progress-fill pine"
+                className="progress-fill"
                 style={{
-                  width: `${((stats.labCount + stats.exercisesCount) / (stats.totalSyllabus + stats.totalExercises)) * 100}%`
+                  width: `${((stats.exercisesCount + stats.planCount) / (stats.totalExercises + stats.totalPlan)) * 100}%`
                 }}
               />
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '6px', marginTop: '12px' }}>
-            <button type="button" className="btn btn-sm" style={{ flex: 1 }} onClick={handleExport}>
-              Export JSON
-            </button>
+          {stats.overallPercent > 0 && (
             <button
               type="button"
               className="btn btn-sm"
+              style={{ width: '100%', marginTop: '10px' }}
               onClick={() => {
-                if (window.confirm('Clear all saved checkboxes?')) resetAll();
+                if (window.confirm('Clear all saved checkmarks?')) resetAll();
               }}
             >
-              Reset
+              Reset Progress
             </button>
-          </div>
+          )}
         </div>
       </aside>
 

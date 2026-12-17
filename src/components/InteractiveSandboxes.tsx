@@ -77,14 +77,15 @@ function FormsAndRosterSandbox() {
             padding: '8px 10px',
             background: 'var(--surface-code)',
             color: 'var(--ink-on-dark)',
-            borderRadius: '6px',
+            border: '2px solid #111111',
+            borderRadius: 'var(--radius-sm)',
             fontSize: '11.5px'
           }}
         >
           {JSON.stringify(formState, null, 2)}
         </pre>
 
-        <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '10px', marginTop: '4px' }}>
+        <div style={{ borderTop: '2px solid #111111', paddingTop: '10px', marginTop: '4px' }}>
           <label style={{ fontSize: '12.5px', fontWeight: 500 }}>
             Uncontrolled Roll No (<code className="mono">useRef</code> — typing triggers 0 state updates):
             <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
@@ -140,8 +141,8 @@ function FormsAndRosterSandbox() {
                 justifyContent: 'space-between',
                 padding: '9px 12px',
                 background: 'var(--surface-paper)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '6px'
+                border: '2px solid #111111',
+                borderRadius: 'var(--radius-sm)'
               }}
             >
               <div>
@@ -220,7 +221,7 @@ function ScoreCard({ score, onDrop }: { score: number; onDrop: () => void }) {
     throw new Error(`Invalid score (${score}) threw during render!`);
   }
   return (
-    <div style={{ padding: '12px', background: 'var(--surface-paper)', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
+    <div style={{ padding: '12px', background: 'var(--surface-paper)', borderRadius: 'var(--radius-sm)', border: '2px solid #111111' }}>
       <div style={{ fontWeight: 600 }}>Protected Marks Widget</div>
       <div className="mono" style={{ fontSize: '20px', fontWeight: 700, margin: '6px 0' }}>
         Score: {score}
@@ -243,8 +244,8 @@ function CoreNoticePanel({ label }: { label: string }) {
 function withBorder<P extends object>(Wrapped: React.ComponentType<P>, color: string) {
   return function WithBorderWrapper(props: P) {
     return (
-      <div style={{ border: `2px solid ${color}`, borderRadius: '8px', padding: '12px', background: 'var(--surface-paper)' }}>
-        <div className="mono" style={{ fontSize: '11px', color, marginBottom: '4px' }}>
+      <div style={{ border: `2px solid ${color}`, borderRadius: 'var(--radius-sm)', padding: '12px', background: 'var(--surface-paper)', boxShadow: 'var(--shadow-sm)' }}>
+        <div className="mono" style={{ fontSize: '11px', fontWeight: 700, color, marginBottom: '4px' }}>
           HOC: withBorder(Component, &quot;{color}&quot;)
         </div>
         <Wrapped {...props} />
@@ -261,8 +262,8 @@ function BorderRenderProps({
   render: (patternName: string) => React.ReactNode;
 }) {
   return (
-    <div style={{ border: `2px dashed ${color}`, borderRadius: '8px', padding: '12px', background: 'var(--surface-paper)' }}>
-      <div className="mono" style={{ fontSize: '11px', color, marginBottom: '4px' }}>
+    <div style={{ border: `2px dashed ${color}`, borderRadius: 'var(--radius-sm)', padding: '12px', background: 'var(--surface-paper)', boxShadow: 'var(--shadow-sm)' }}>
+      <div className="mono" style={{ fontSize: '11px', fontWeight: 700, color, marginBottom: '4px' }}>
         Render Prop: &lt;BorderRenderProps render=&#123;...&#125; /&gt;
       </div>
       {render('Same UI shared via render prop function')}
@@ -270,7 +271,7 @@ function BorderRenderProps({
   );
 }
 
-const CobaltBorderNotice = withBorder(CoreNoticePanel, '#0b5cad');
+const CobaltBorderNotice = withBorder(CoreNoticePanel, '#0047ab');
 
 function ErrorAndHocSandbox() {
   const [score, setScore] = useState(92);
@@ -286,11 +287,12 @@ function ErrorAndHocSandbox() {
         <div
           style={{
             padding: '10px 12px',
-            background: 'var(--status-pine-soft)',
-            border: '1px solid var(--status-pine-border)',
-            borderRadius: '6px',
+            background: 'var(--nb-mint)',
+            border: '2px solid #111111',
+            borderRadius: 'var(--radius-sm)',
             fontSize: '12.5px',
-            color: 'var(--status-pine)'
+            fontWeight: 600,
+            color: '#111111'
           }}
         >
           Sibling Component Status: Still alive even while Protected Widget crashes!
@@ -323,7 +325,7 @@ function ErrorAndHocSandbox() {
           <CobaltBorderNotice label="Exam seating released (wrapped by withBorder HOC)" />
         ) : (
           <BorderRenderProps
-            color="#157347"
+            color="#0d6e3f"
             render={msg => <CoreNoticePanel label={`Exam seating released (${msg})`} />}
           />
         )}
@@ -372,7 +374,7 @@ function ContextAndReduxSandbox() {
           className="panel-recessed stack-sm"
           style={
             ctxMode === 'blueprint'
-              ? { background: 'var(--accent-cobalt-soft)', borderColor: 'var(--accent-cobalt-border)' }
+              ? { background: 'var(--nb-sky)', borderColor: '#111111' }
               : undefined
           }
         >
@@ -436,7 +438,8 @@ function ContextAndReduxSandbox() {
             padding: '10px',
             background: 'var(--surface-code)',
             color: 'var(--ink-on-dark)',
-            borderRadius: '6px',
+            border: '2px solid #111111',
+            borderRadius: 'var(--radius-sm)',
             fontSize: '11.5px',
             overflowX: 'auto'
           }}

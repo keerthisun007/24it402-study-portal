@@ -1,58 +1,62 @@
 :root {
-  /* Surface elevation world: crisp lab paper + recessed notebook ink wells */
-  --surface-canvas: #f6f8fa;
+  /* Neobrutalist Paper + Solid Ink World */
+  --surface-canvas: #fffdf5;
   --surface-paper: #ffffff;
-  --surface-recessed: #edf2f6;
-  --surface-inset: #e7edf2;
-  --surface-code: #0f1b24;
-  --surface-code-bar: #162633;
+  --surface-recessed: #f3efe2;
+  --surface-inset: #eae4d3;
+  --surface-code: #121212;
+  --surface-code-bar: #1f1f1f;
 
-  /* Ink hierarchy (4 clear tiers) */
-  --ink-primary: #0d1b2a;
-  --ink-secondary: #334155;
-  --ink-tertiary: #526577;
-  --ink-muted: #768899;
-  --ink-on-dark: #e6eef5;
+  /* Ink Hierarchy */
+  --ink-primary: #111111;
+  --ink-secondary: #222222;
+  --ink-tertiary: #4a4a4a;
+  --ink-muted: #666666;
+  --ink-on-dark: #f7f7f2;
 
-  /* Structural hairlines */
-  --border-subtle: rgba(13, 27, 42, 0.08);
-  --border-standard: rgba(13, 27, 42, 0.13);
-  --border-emphasis: rgba(11, 92, 173, 0.35);
+  /* Thick Ink Borders */
+  --border-subtle: #111111;
+  --border-standard: #111111;
+  --border-emphasis: #111111;
 
-  /* Scholarly Blueprint Accent */
-  --accent-cobalt: #0b5cad;
-  --accent-cobalt-hover: #08488a;
-  --accent-cobalt-soft: #eaf3fc;
-  --accent-cobalt-border: rgba(11, 92, 173, 0.22);
+  /* Neobrutalist Pop Accents + High-Contrast Text Accent */
+  --nb-yellow: #ffde59;
+  --nb-yellow-hover: #ffd21f;
+  --nb-mint: #9ef0c8;
+  --nb-sky: #a5d8ff;
+  --nb-peach: #ffcca8;
+  --nb-pink: #ffb3c6;
 
-  /* Functional semantic indicators */
-  --status-pine: #157347;
-  --status-pine-soft: #e8f5ee;
-  --status-pine-border: rgba(21, 115, 71, 0.25);
+  /* Readable blue for inline links/headings on paper */
+  --accent-cobalt: #0047ab;
+  --accent-cobalt-hover: #003580;
+  --accent-cobalt-soft: #ffde59;
+  --accent-cobalt-border: #111111;
 
-  --status-ochre: #9a5b00;
-  --status-ochre-soft: #fef6e4;
-  --status-ochre-border: rgba(154, 91, 0, 0.25);
+  /* Semantic Status Colors */
+  --status-pine: #0d6e3f;
+  --status-pine-soft: #9ef0c8;
+  --status-pine-border: #111111;
 
-  --status-crimson: #b42318;
-  --status-crimson-soft: #fdecec;
-  --status-crimson-border: rgba(180, 35, 24, 0.25);
+  --status-ochre: #111111;
+  --status-ochre-soft: #ffcca8;
+  --status-ochre-border: #111111;
+
+  --status-crimson: #991b1b;
+  --status-crimson-soft: #ffb3c6;
+  --status-crimson-border: #111111;
 
   /* Typography */
-  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radius scale */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Brutalist Corners + Hard Offset Shadows (0 blur) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 
-  /* Depth: crisp hairline + gentle lift for interactive cards */
-  --shadow-lift:
-    0 0 0 1px rgba(13, 27, 42, 0.07),
-    0 1px 2px -1px rgba(13, 27, 42, 0.06),
-    0 3px 6px rgba(13, 27, 42, 0.04);
+  --shadow-sm: 2px 2px 0px #111111;
+  --shadow-lift: 4px 4px 0px #111111;
 
-  /* Timing */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
 }
