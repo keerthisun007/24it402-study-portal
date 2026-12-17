@@ -112,21 +112,20 @@ describe('24IT402 Portal Navigation & Live Sandboxes', () => {
     localStorage.clear();
   });
 
-  test('renders Daily Tracker, Start With These & Unit tabs on home and navigates cleanly', () => {
+  test('renders unified Daily Study Home, switches to Units & navigates to Labs cleanly', () => {
     window.location.hash = '#/';
     render(<App />);
-    expect(screen.getByText(/Your Study Streak & Mastery Tracker/i)).toBeInTheDocument();
-    expect(screen.getByText(/E\. Start With These/i)).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /Unit 1/i }).length).toBeGreaterThan(0);
+    expect(screen.getByText(/How to Study & Track Progress/i)).toBeInTheDocument();
+    expect(screen.getByText(/START HERE TODAY/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: /6-Week Study Plan/i }));
-    expect(screen.getByRole('heading', { level: 1, name: /6-Week Study Plan/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Browse Topics by Unit/i }));
+    expect(screen.getByRole('button', { name: /Unit 1/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('link', { name: /Labs & Exercises/i }));
+    fireEvent.click(screen.getByRole('link', { name: /Practice Labs & Code/i }));
     expect(screen.getByRole('heading', { level: 1, name: /Practice Labs & Final Project/i })).toBeInTheDocument();
   });
 
-  test('tracks daily study minutes, streak, and spaced revision mastery cycle', () => {
+  test('logs daily study minutes, streak, Done checkmark, and Revise filter cleanly', () => {
     window.location.hash = '#/';
     render(<App />);
 
@@ -136,16 +135,18 @@ describe('24IT402 Portal Navigation & Live Sandboxes', () => {
     expect(screen.getAllByText(/15\/90m/i).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText(/^1 day$/i)).toBeInTheDocument();
 
-    // Cycle first topic confidence: Rate -> Master -> Revise, then filter Needs Revision
-    const rateButtons = screen.getAllByRole('button', { name: /^Rate$/i });
-    fireEvent.click(rateButtons[0]);
-    expect(screen.getAllByRole('button', { name: /Master/i }).length).toBeGreaterThan(0);
+    // Mark Today's lesson complete -> advances to Days 3-4
+    fireEvent.click(screen.getByRole('button', { name: /Mark Days 1–2 Done/i }));
+    expect(screen.getByRole('button', { name: /Mark Days 3–4 Done/i })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /^Master$/i }));
-    expect(screen.getByRole('button', { name: /Revise/i })).toBeInTheDocument();
+    // Switch to Unit browsing, flag first topic Revise, and verify Revision Queue filter
+    fireEvent.click(screen.getByRole('button', { name: /Browse Topics by Unit/i }));
+    const reviseButtons = screen.getAllByRole('button', { name: /^Revise$/i });
+    fireEvent.click(reviseButtons[0]);
+    expect(screen.getByText(/1 topic$/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Needs Revision \(1\)/i }));
-    expect(screen.getByText(/Topics Marked "Revise" \(1\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Show Revision List/i }));
+    expect(screen.getByText(/Topics You Flagged "Revise" \(1\)/i)).toBeInTheDocument();
   });
 
   test('live ErrorBoundary catches crash and recovers while keeping sibling alive', () => {

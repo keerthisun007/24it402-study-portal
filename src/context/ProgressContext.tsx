@@ -80,6 +80,7 @@ interface ProgressContextValue {
     id: string
   ) => void;
   cycleConfidence: (topicId: string) => void;
+  toggleReviewFlag: (topicId: string) => void;
   logStudyMinutes: (minutes: number) => void;
   setDailyGoalMinutes: (minutes: number) => void;
   setAllInUnitTheory: (unitIds: string[], mark: boolean) => void;
@@ -211,6 +212,20 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         confidenceByTopic: nextMap,
         dailyActivity: bumpTodayActivity(prev.dailyActivity, 0, 1)
+      };
+    });
+  };
+
+  const toggleReviewFlag = (topicId: string) => {
+    setState(prev => {
+      const isRev = prev.confidenceByTopic[topicId] === 'review';
+      const nextMap = { ...prev.confidenceByTopic };
+      if (isRev) delete nextMap[topicId];
+      else nextMap[topicId] = 'review';
+      return {
+        ...prev,
+        confidenceByTopic: nextMap,
+        dailyActivity: !isRev ? bumpTodayActivity(prev.dailyActivity, 0, 1) : prev.dailyActivity
       };
     });
   };
@@ -378,6 +393,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
         state,
         toggleItem,
         cycleConfidence,
+        toggleReviewFlag,
         logStudyMinutes,
         setDailyGoalMinutes,
         setAllInUnitTheory,

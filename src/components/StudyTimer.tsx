@@ -2,16 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Plus, RotateCcw } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 
-type TimerMode = 'watch' | 'code';
-
-const MODE_SECONDS: Record<TimerMode, number> = {
-  watch: 45 * 60,
-  code: 45 * 60
-};
+const SESSION_SECONDS = 45 * 60;
 
 export function StudyTimer() {
-  const [mode, setMode] = useState<TimerMode>('watch');
-  const [secondsLeft, setSecondsLeft] = useState(MODE_SECONDS.watch);
+  const [secondsLeft, setSecondsLeft] = useState(SESSION_SECONDS);
   const [running, setRunning] = useState(false);
   const activeSecondsRef = useRef(0);
   const { state, stats, logStudyMinutes } = useProgress();
@@ -35,12 +29,6 @@ export function StudyTimer() {
     return () => window.clearInterval(id);
   }, [running, logStudyMinutes]);
 
-  const switchMode = (nextMode: TimerMode) => {
-    setRunning(false);
-    setMode(nextMode);
-    setSecondsLeft(MODE_SECONDS[nextMode]);
-  };
-
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const secs = String(secondsLeft % 60).padStart(2, '0');
   const goalMet = stats.todayMinutes >= state.dailyGoalMinutes;
@@ -58,34 +46,19 @@ export function StudyTimer() {
         borderRadius: 'var(--radius-sm)',
         boxShadow: 'var(--shadow-sm)'
       }}
-      aria-label="Daily 45+45 study timer and logger"
+      aria-label="Study timer"
     >
-      <button
-        type="button"
-        className={`pill-btn ${mode === 'watch' ? 'active' : ''}`}
-        onClick={() => switchMode('watch')}
-        style={{ padding: '3px 7px', fontSize: '12px' }}
-      >
-        Watch
-      </button>
-      <button
-        type="button"
-        className={`pill-btn ${mode === 'code' ? 'active' : ''}`}
-        onClick={() => switchMode('code')}
-        style={{ padding: '3px 7px', fontSize: '12px' }}
-      >
-        Code
-      </button>
-      <span className="mono" style={{ fontSize: '13px', fontWeight: 700, padding: '0 4px' }}>
+      <span style={{ fontSize: '12px', fontWeight: 700, padding: '0 4px' }}>Timer</span>
+      <span className="mono" style={{ fontSize: '13px', fontWeight: 700, padding: '0 2px' }}>
         {mins}:{secs}
       </span>
       <button
         type="button"
-        className="btn btn-sm"
+        className="btn btn-sm btn-primary"
         style={{ width: 28, minHeight: 28, padding: 0 }}
         onClick={() => setRunning(r => !r)}
-        aria-label={running ? 'Pause timer' : 'Start timer'}
-        title={running ? 'Pause timer' : 'Start timer'}
+        aria-label={running ? 'Pause timer' : 'Start 45m timer'}
+        title={running ? 'Pause timer' : 'Start 45m timer'}
       >
         {running ? <Pause size={13} /> : <Play size={13} />}
       </button>
@@ -95,10 +68,10 @@ export function StudyTimer() {
         style={{ width: 28, minHeight: 28, padding: 0 }}
         onClick={() => {
           setRunning(false);
-          setSecondsLeft(MODE_SECONDS[mode]);
+          setSecondsLeft(SESSION_SECONDS);
         }}
         aria-label="Reset timer"
-        title="Reset timer"
+        title="Reset timer to 45:00"
       >
         <RotateCcw size={13} />
       </button>
@@ -112,7 +85,7 @@ export function StudyTimer() {
           background: goalMet ? 'var(--nb-mint)' : 'var(--surface-recessed)'
         }}
         onClick={() => logStudyMinutes(15)}
-        title="Log 15 minutes studied toward today's streak & goal"
+        title="Add 15 minutes to today's study time"
       >
         <Plus size={11} />
         <span className="mono">15m ({stats.todayMinutes}/{state.dailyGoalMinutes}m)</span>

@@ -1,13 +1,12 @@
 import { useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  CalendarDays,
+  BookOpen,
   Compass,
   Download,
   FileText,
   Flame,
   FlaskConical,
-  GitCompare,
   ListChecks,
   Menu,
   Upload,
@@ -15,27 +14,24 @@ import {
 } from 'lucide-react';
 import { SYLLABUS_ITEMS } from '../data/syllabus';
 import { PRACTICAL_EXERCISES } from '../data/exercises';
-import { STUDY_PLAN } from '../data/studyPlan';
 import { useProgress } from '../context/ProgressContext';
 import { StudyTimer } from './StudyTimer';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Start & Unit Videos', icon: Compass, badge: 'U1–5' },
-  { to: '/plan', label: '6-Week Study Plan', icon: CalendarDays, badge: `${STUDY_PLAN.length}` },
-  { to: '/labs', label: 'Labs & Exercises', icon: FlaskConical, badge: `${PRACTICAL_EXERCISES.length}+1` },
-  { to: '/versions', label: 'Version Cheatsheet', icon: GitCompare, badge: 'Guide' },
-  { to: '/checklist', label: 'Full Syllabus Table', icon: ListChecks, badge: String(SYLLABUS_ITEMS.length) },
-  { to: '/full-guide', label: 'Print / PDF View', icon: FileText, badge: 'PDF' }
+  { to: '/', label: 'Daily Study Tracker', icon: Compass, badge: 'Start' },
+  { to: '/labs', label: 'Practice Labs & Code', icon: FlaskConical, badge: `${PRACTICAL_EXERCISES.length}` },
+  { to: '/checklist', label: 'Full Syllabus (All 61)', icon: ListChecks, badge: String(SYLLABUS_ITEMS.length) },
+  { to: '/versions', label: 'Exam & Version Guide', icon: BookOpen, badge: 'Guide' }
 ];
 
 const ROUTE_CONTEXT: Record<string, string> = {
-  '/': '24IT402 · Regular Study Tracker & Videos',
-  '/roadmap': '24IT402 · Unit Video Playlists',
-  '/checklist': '24IT402 · Full Syllabus Table',
-  '/plan': '24IT402 · 6-Week Daily Schedule',
-  '/labs': '24IT402 · Interactive Labs & Exercises',
-  '/versions': '24IT402 · Version Cheatsheet',
-  '/full-guide': '24IT402 · Printable Handbook'
+  '/': 'Step 1: Watch → Step 2: Code → Step 3: Mark Done',
+  '/plan': '6-Week Study Plan (All 23 Lessons)',
+  '/roadmap': 'Full YouTube Playlists by Unit',
+  '/labs': 'Live Sandboxes & 11 Lab Starter Codes',
+  '/checklist': 'Complete 61-Topic Syllabus Matrix',
+  '/versions': 'Old Video vs. Modern Lab Syntax',
+  '/full-guide': 'Printable Study Handbook (Save as PDF)'
 };
 
 export function Layout() {
@@ -54,7 +50,7 @@ export function Layout() {
     a.download = `24it402-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupMsg('Saved backup JSON');
+    setBackupMsg('Backup saved');
     window.setTimeout(() => setBackupMsg(null), 2500);
   };
 
@@ -63,7 +59,7 @@ export function Layout() {
     if (!file) return;
     const text = await file.text();
     const ok = importProgressJson(text);
-    setBackupMsg(ok ? 'Progress restored!' : 'Invalid backup file');
+    setBackupMsg(ok ? 'Progress restored!' : 'Invalid JSON file');
     e.target.value = '';
     window.setTimeout(() => setBackupMsg(null), 2500);
   };
@@ -91,7 +87,7 @@ export function Layout() {
             )}
           </div>
           <div className="brand-title">Web Dev Frameworks</div>
-          <div className="brand-sub">Watch YT, track daily, master labs.</div>
+          <div className="brand-sub">Simple daily YT + lab mastery tracker</div>
         </div>
 
         <nav className="nav-list">
@@ -111,13 +107,22 @@ export function Layout() {
               </NavLink>
             );
           })}
+          <NavLink
+            to="/full-guide"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            onClick={() => setDrawerOpen(false)}
+          >
+            <FileText size={16} />
+            <span>Print / Save PDF</span>
+            <span className="nav-badge">PDF</span>
+          </NavLink>
         </nav>
 
         <div className="rail-progress">
           <div className="rail-progress-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span>Regular Process</span>
+            <span>My Progress</span>
             <span className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--accent-cobalt)' }}>
-              <Flame size={13} /> {stats.currentStreak}d streak · {stats.overallPercent}%
+              <Flame size={13} /> {stats.currentStreak}d streak
             </span>
           </div>
 
@@ -136,30 +141,13 @@ export function Layout() {
 
           <div className="progress-row">
             <div className="progress-meta">
-              <span>Topics checked</span>
-              <span className="mono">{stats.theoryCount}/{stats.totalSyllabus}</span>
-            </div>
-            <div className="progress-track">
-              <div
-                className="progress-fill pine"
-                style={{ width: `${(stats.theoryCount / stats.totalSyllabus) * 100}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="progress-row">
-            <div className="progress-meta">
-              <span>Mastered · Labs/Plan</span>
-              <span className="mono">
-                {stats.masteredCount}/{stats.totalSyllabus} · {stats.exercisesCount + stats.planCount}/{stats.totalExercises + stats.totalPlan}
-              </span>
+              <span>Lessons &amp; topics</span>
+              <span className="mono">{stats.planCount}/{stats.totalPlan} days · {stats.theoryCount}/{stats.totalSyllabus}</span>
             </div>
             <div className="progress-track">
               <div
                 className="progress-fill"
-                style={{
-                  width: `${((stats.exercisesCount + stats.planCount) / (stats.totalExercises + stats.totalPlan)) * 100}%`
-                }}
+                style={{ width: `${(stats.theoryCount / stats.totalSyllabus) * 100}%` }}
               />
             </div>
           </div>
@@ -170,20 +158,20 @@ export function Layout() {
               className="btn btn-sm"
               style={{ flex: 1, fontSize: '11.5px', padding: '4px 6px' }}
               onClick={handleExport}
-              title="Download progress JSON backup"
+              title="Download progress backup file"
             >
               <Download size={12} />
-              <span>Export</span>
+              <span>Save</span>
             </button>
             <button
               type="button"
               className="btn btn-sm"
               style={{ flex: 1, fontSize: '11.5px', padding: '4px 6px' }}
               onClick={() => fileInputRef.current?.click()}
-              title="Restore progress from JSON backup"
+              title="Load saved backup file"
             >
               <Upload size={12} />
-              <span>Import</span>
+              <span>Load</span>
             </button>
             <input
               ref={fileInputRef}
@@ -191,7 +179,7 @@ export function Layout() {
               accept="application/json,.json"
               onChange={handleImportFile}
               style={{ display: 'none' }}
-              aria-label="Import progress JSON"
+              aria-label="Load saved progress backup"
             />
           </div>
 
@@ -207,10 +195,10 @@ export function Layout() {
               className="btn btn-sm"
               style={{ width: '100%', marginTop: '8px' }}
               onClick={() => {
-                if (window.confirm('Clear all saved checkmarks, streaks, and study logs?')) resetAll();
+                if (window.confirm('Clear all saved progress and start fresh?')) resetAll();
               }}
             >
-              Reset Progress
+              Reset All
             </button>
           )}
         </div>

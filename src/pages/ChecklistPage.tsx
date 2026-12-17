@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowUpRight, Check, CheckCheck, RotateCcw, Star } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, Check, CheckCheck, Printer, RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SYLLABUS_ITEMS } from '../data/syllabus';
 import { ROADMAP_ENTRIES } from '../data/roadmap';
 import { UnitNumber } from '../types/course';
@@ -11,7 +12,7 @@ export function ChecklistPage() {
   const [onlyPractice, setOnlyPractice] = useState(false);
   const [onlyReview, setOnlyReview] = useState(false);
   const [search, setSearch] = useState('');
-  const { state, toggleItem, cycleConfidence, setAllInUnitTheory, stats } = useProgress();
+  const { state, toggleItem, toggleReviewFlag, setAllInUnitTheory, stats } = useProgress();
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -43,20 +44,26 @@ export function ChecklistPage() {
             <strong>Theory</strong>, <strong>Lab Coding</strong>, and <strong>Mastery / Revision</strong> independently.
           </p>
         </div>
-        {unitFilter !== 'all' && (
-          <button
-            type="button"
-            className="btn btn-sm"
-            onClick={() => {
-              const ids = SYLLABUS_ITEMS.filter(i => i.unit === unitFilter).map(i => i.id);
-              const allMarked = ids.every(id => state.theoryDone.includes(id));
-              setAllInUnitTheory(ids, !allMarked);
-            }}
-          >
-            <CheckCheck size={14} />
-            <span>Toggle All Unit {unitFilter} Theory</span>
-          </button>
-        )}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {unitFilter !== 'all' && (
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                const ids = SYLLABUS_ITEMS.filter(i => i.unit === unitFilter).map(i => i.id);
+                const allMarked = ids.every(id => state.theoryDone.includes(id));
+                setAllInUnitTheory(ids, !allMarked);
+              }}
+            >
+              <CheckCheck size={14} />
+              <span>Toggle All Unit {unitFilter} Studied</span>
+            </button>
+          )}
+          <Link to="/full-guide" className="btn btn-sm">
+            <Printer size={14} />
+            <span>Print PDF</span>
+          </Link>
+        </div>
       </header>
 
       <div className="callout callout-ochre" style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -130,12 +137,12 @@ export function ChecklistPage() {
         <table className="data-table" style={{ tableLayout: 'fixed' }}>
           <thead>
             <tr>
-              <th style={{ width: '54px' }}>Theory</th>
-              <th style={{ width: '52px' }}>Lab</th>
-              <th style={{ width: '94px' }}>Mastery</th>
+              <th style={{ width: '68px' }}>Studied</th>
+              <th style={{ width: '64px' }}>Coded</th>
+              <th style={{ width: '88px' }}>Revise</th>
               <th style={{ width: '13%' }}>Unit / Area</th>
               <th style={{ width: '21%' }}>Verified Syllabus Topic</th>
-              <th style={{ width: '32%' }}>Verified YouTube Lessons</th>
+              <th style={{ width: '31%' }}>Verified YouTube Lessons</th>
               <th style={{ width: '17%' }}>Status / Notes</th>
             </tr>
           </thead>
@@ -187,28 +194,14 @@ export function ChecklistPage() {
                         width: '100%',
                         fontSize: '11.5px',
                         padding: '3px 6px',
-                        ...(conf === 'mastered'
-                          ? { background: 'var(--nb-mint)', color: '#111111' }
-                          : conf === 'review'
-                            ? { background: 'var(--nb-peach)', color: '#111111' }
-                            : {})
+                        ...(conf === 'review' ? { background: 'var(--nb-peach)', color: '#111111' } : {})
                       }}
-                      onClick={() => cycleConfidence(item.id)}
-                      title="Click to cycle: Rate -> Mastered -> Revise"
+                      onClick={() => toggleReviewFlag(item.id)}
+                      aria-pressed={conf === 'review'}
+                      title="Flag topic for revision before exams"
                     >
-                      {conf === 'mastered' ? (
-                        <>
-                          <Star size={11} />
-                          <span>Master</span>
-                        </>
-                      ) : conf === 'review' ? (
-                        <>
-                          <RotateCcw size={11} />
-                          <span>Revise</span>
-                        </>
-                      ) : (
-                        <span>Rate</span>
-                      )}
+                      <RotateCcw size={11} />
+                      <span>{conf === 'review' ? 'Revise' : 'Flag'}</span>
                     </button>
                   </td>
                   <td>
@@ -309,7 +302,7 @@ export function ChecklistPage() {
                     onClick={() => toggleItem('theoryDone', item.id)}
                   >
                     {theoryOk ? <Check size={13} /> : null}
-                    <span>Theory</span>
+                    <span>Studied</span>
                   </button>
                   <button
                     type="button"
@@ -318,21 +311,15 @@ export function ChecklistPage() {
                     onClick={() => toggleItem('labDone', item.id)}
                   >
                     {labOk ? <Check size={13} /> : null}
-                    <span>Lab</span>
+                    <span>Coded</span>
                   </button>
                   <button
                     type="button"
                     className="btn btn-sm"
-                    style={
-                      conf === 'mastered'
-                        ? { background: 'var(--nb-mint)', color: '#111111' }
-                        : conf === 'review'
-                          ? { background: 'var(--nb-peach)', color: '#111111' }
-                          : undefined
-                    }
-                    onClick={() => cycleConfidence(item.id)}
+                    style={conf === 'review' ? { background: 'var(--nb-peach)', color: '#111111' } : undefined}
+                    onClick={() => toggleReviewFlag(item.id)}
                   >
-                    {conf === 'mastered' ? 'Master' : conf === 'review' ? 'Revise' : 'Rate'}
+                    {conf === 'review' ? 'Revise' : 'Flag Revise'}
                   </button>
                 </div>
               </div>

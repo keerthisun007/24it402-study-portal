@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Layers, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Layers, Printer, ShieldAlert } from 'lucide-react';
 import { EXTRA_PREREQS, VERSION_MIGRATIONS } from '../data/versions';
 import { CodeBlock } from '../components/CodeBlock';
 
@@ -25,6 +26,10 @@ export function VersionsPage() {
             Quick syntax translations between older YouTube tutorials and latest npm packages.
           </p>
         </div>
+        <Link to="/full-guide" className="btn btn-primary">
+          <Printer size={15} />
+          <span>Full Printable Guide</span>
+        </Link>
       </header>
 
       {/* Rule 6 & 7: Version Matrix */}
